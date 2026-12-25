@@ -65,3 +65,13 @@
 4. Add real signing fingerprint and Android HTTPS intent filters.
 5. Run browser, mobile, accessibility and App Links acceptance tests.
 6. Open a PR to main only after review; do not merge without explicit approval.
+
+## Follow-up verification — 2026-12-25
+
+- Re-fetched all six HTML pages, shared CSS/JS and SVG mark from the feature branch: PASS.
+- Static local-link and in-page anchor scan across all six HTML pages: PASS (no unresolved local links or anchors).
+- CSS brace-balance check: PASS (0 imbalance).
+- Mobile navigation selector correction: PASS by source inspection; mobile menu now targets header navigation so footer links are not hidden by the mobile menu rule.
+- README corrected to include deployment, App Links and launch gates.
+- assetlinks.json is valid JSON but currently an empty array; this deliberately does not verify any app association.
+- Browser rendering, Lighthouse, screen-reader, live HTTPS, GitHub Pages, real device App Links and legal review: NOT RUN.
