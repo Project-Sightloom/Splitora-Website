@@ -30,7 +30,7 @@
       <li><b>Account data:</b> email address, authentication provider/identifier, verification state, account status and session/security metadata when you sign in.</li>
       <li><b>Synced group data:</b> group, member, expense and repayment records for a group only after you explicitly enrol that group in online sync.</li>
       <li><b>Support data:</b> the category, short description and diagnostic code you submit through the in-app support/report feature. The support form is not designed for receipt or document attachments.</li>
-      <li><b>Optional diagnostics:</b> coarse daily aggregate sync counts and timing buckets only when you enable the relevant anonymous usage analytics preference.</li>
+      <li><b>Optional usage analytics:</b> allowlisted screen and feature-use counts aggregated by UTC day and event code, plus daily aggregate sync counts and timing buckets. The consent preference is stored per account, but the backend does not retain a per-event user history or group/expense payload for these counters.</li>
       <li><b>Purchase information:</b> product identifiers, purchase state, expiry/acknowledgement metadata, order reference and a hash of the Google Play purchase token when you use subscriptions or in-app purchases. SPLITORA does not receive or store your full payment-card number.</li>
       <li><b>Notifications and preferences:</b> in-app notification content, read state and notification-category preferences.</li>
     </ul>
