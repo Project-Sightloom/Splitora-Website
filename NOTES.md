@@ -166,3 +166,15 @@
 - [ ] GitHub Actions deploy job remains FAILED because GitHub Pages is not enabled/configured for this repository; deployment must be re-run after a repository admin sets Settings -> Pages -> Source to GitHub Actions.
 - [ ] Feature branch is not merged into main; do not overwrite main or claim the site is live.
 - [ ] Website deployment and external deletion flow remain unverified until Pages and Supabase Auth redirect configuration are set.
+
+
+## Post-merge follow-up PR — 2026-12-25
+
+- [x] Confirmed the initial website foundation PR #1 was merged into main at 21:34 UTC on 25 December 2026.
+- [x] Confirmed later account-deletion/privacy/accessibility changes were committed after that merge and had not yet reached main. Opened follow-up PR #2: https://github.com/Project-Sightloom/Splitora-Website/pull/2. PR is OPEN and intentionally NOT merged.
+- [x] Fixed project-site-root URL handling in CI link checker; workflow now triggers on pushes to main and feature/premium-website-foundation.
+- [x] Added explicit accessible labels to all six mobile navigation controls; navigation JavaScript now updates aria-label/aria-expanded, closes after link activation and returns focus on Escape.
+- [x] Latest full build validation run (commit a3f3ed444c7f4ee50aeb9765f308abd1d0620767): build job PASS, including HTML/local-link/anchor checks, JS syntax, sitemap parsing, assetlinks JSON parsing, artifact assembly/upload. Deploy job remains blocked because GitHub Pages is not enabled.
+- [x] Added README clarification that PR #1 is merged and follow-up changes remain in PR #2.
+- [ ] Merge PR #2 only after reviewing its diff; no automatic merge was performed.
+- [ ] Enable GitHub Pages in repository Settings -> Pages -> Source -> GitHub Actions. Current GitHub Actions build artifact exists, but the live site is not deployed.
