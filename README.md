@@ -11,16 +11,20 @@ Professional, editorial visual quality inspired by the quality bar of the offici
 - Home: /
 - Privacy policy: /privacy/ (draft; requires operator and legal review)
 - Terms: /terms/ (draft; requires legal review)
-- Support: /support/ (contact channel not configured)
-- Account deletion: /delete-account/ (remote deletion workflow not operational)
+- Support: /support/ (R.Navyrix@gmail.com)
+- Account deletion: /delete-account/ (external magic-link verification and authenticated deletion request; requires Auth redirect allowlist)
 - Invitation landing: /invitations/ (cross-device invite acceptance not implemented)
-- Digital Asset Links: /.well-known/assetlinks.json (must be populated for a dedicated domain and signing certificate)
+- Digital Asset Links: /.well-known/assetlinks.json (empty placeholder; verified App Links are not possible on this project Pages path without changing the separate SIGHTLOOM host root)
 
 ## GitHub Pages preview
 
 Repository: Project-Sightloom/Splitora-Website.
 Development branch: feature/premium-website-foundation.
 Expected project-site URL: https://project-sightloom.github.io/Splitora-Website/. A GitHub Actions workflow is included at `.github/workflows/pages.yml` and deploys commits from `feature/premium-website-foundation`. In repository Settings -> Pages, set Build and deployment Source to **GitHub Actions**. The repository owner must enable this once. The branch is not merged into main.
+
+## Account deletion
+
+The external deletion page sends an existing-account Supabase magic link, verifies the returned access token in memory only, then calls the authenticated request-account-deletion Edge Function. The page does not persist tokens in browser storage. Before testing, add this exact URL to Supabase Auth redirect allowlist: `https://project-sightloom.github.io/Splitora-Website/delete-account/`. The Edge Function is deployed with JWT verification enabled. Protected operator/admin accounts require ownership transfer and cannot use ordinary self-service deletion.
 
 ## App Links
 
@@ -31,8 +35,9 @@ Do not use the SIGHTLOOM website or domain for SPLITORA. Android checks the Digi
 - Complete operator legal name, postal address, jurisdiction and monitored support/privacy email.
 - Confirm real production data flows, processors, hosting regions and retention schedule.
 - Obtain qualified legal review for India, UK and all launch markets.
-- Implement and test account deletion/purge, including sync data, sessions, backups and lawful retention.
-- Implement server-backed cross-device invitation acceptance.
+- Test account deletion end-to-end using a non-admin test account; current owner/admin accounts are deliberately protected.
+- Confirm Supabase Auth redirect allowlist and email delivery configuration.
+- Design and implement server-authoritative cross-device invitations only after approving a membership role/record-attribution model; current Android invitations remain device-local.
 - Choose a SPLITORA-owned domain and configure HTTPS/hosting.
 - Obtain Play App Signing SHA-256 fingerprint and populate assetlinks.json.
 - Add HTTPS App Link filters in Android manifest and verify on real devices.
@@ -44,3 +49,5 @@ Do not use the SIGHTLOOM website or domain for SPLITORA. Android checks the Digi
 Static HTML, CSS and JavaScript; no build tool, analytics, cookies or paid runtime service. Google Fonts are loaded externally as progressive enhancement; system fallbacks are included. Self-host fonts if a fully self-contained site is required. Do not add credentials or personal data to this public repository.
 
 No open-source licence is granted unless the repository owner adds one.
+
+Legal pages remain pre-release drafts until the operator's legal name, postal address, governing jurisdiction and qualified review are complete. Verified App Links require a host-root Digital Asset Links file; do not modify the SIGHTLOOM root site to satisfy SPLITORA.
