@@ -178,3 +178,12 @@
 - [x] Added README clarification that PR #1 is merged and follow-up changes remain in PR #2.
 - [ ] Merge PR #2 only after reviewing its diff; no automatic merge was performed.
 - [ ] Enable GitHub Pages in repository Settings -> Pages -> Source -> GitHub Actions. Current GitHub Actions build artifact exists, but the live site is not deployed.
+
+
+### Latest check — 2026-12-25
+
+- [x] Follow-up PR #2 is open against main: https://github.com/Project-Sightloom/Splitora-Website/pull/2. No merge was performed.
+- [x] Latest Pages workflow for commit c7299d7b661ae1c710e896176d4c8a66d2e6f0f8: build job PASS; deploy job FAILED because Pages is still disabled. This is a repository setting blocker, not a build or link-check failure.
+- [x] Account-deletion hosted SQL security suite updated and re-run on the linked backend: 15 passed, 0 failed after the operator/audit foreign-key guard migration.
+- [x] The in-app deletion entry point exists only on Android branch feature/priority12-account-deletion; it is not in Android main and has not been built or device-tested.
+- [ ] Android account-deletion branch is 15 commits ahead and 5 commits behind feature/supabase-android-client; it needs a safe sync/review before integration. Do not merge to Android main.
