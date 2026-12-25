@@ -20,7 +20,7 @@ Professional, editorial visual quality inspired by the quality bar of the offici
 
 Repository: Project-Sightloom/Splitora-Website.
 Development branch: feature/premium-website-foundation.
-After repository Settings -> Pages is enabled, the expected project-site URL is https://project-sightloom.github.io/Splitora-Website/. The branch is not merged into main.
+Expected project-site URL: https://project-sightloom.github.io/Splitora-Website/. A GitHub Actions workflow is included at `.github/workflows/pages.yml` and deploys commits from `feature/premium-website-foundation`. In repository Settings -> Pages, set Build and deployment Source to **GitHub Actions**. The repository owner must enable this once. The branch is not merged into main.
 
 ## App Links
 
@@ -36,7 +36,8 @@ Do not use the SIGHTLOOM website or domain for SPLITORA. Android checks the Digi
 - Choose a SPLITORA-owned domain and configure HTTPS/hosting.
 - Obtain Play App Signing SHA-256 fingerprint and populate assetlinks.json.
 - Add HTTPS App Link filters in Android manifest and verify on real devices.
-- Enable GitHub Pages and test all routes, responsive layouts, accessibility and broken links.
+- In repository Settings -> Pages, select GitHub Actions as the publishing source; then verify the Pages workflow and live URL.
+- Test all routes, responsive layouts, accessibility and broken links.
 
 ## Technology and privacy
 
