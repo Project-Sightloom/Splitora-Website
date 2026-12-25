@@ -1,13 +1,86 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101c2b"><title>Privacy policy — SPLITORA</title><meta name="description" content="How SPLITORA is designed to handle information in local expense tracking and optional account-based synchronisation."><link rel="icon" href="../assets/splitora-mark.svg"><link rel="stylesheet" href="../assets/css/site.css"><script defer src="../assets/js/site.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header><div class="wrap nav"><a class="brand" href="../"><img src="../assets/splitora-mark.svg" alt="">SPLITORA</a><button class="menu" aria-expanded="false" aria-controls="navlinks">☰</button><nav id="navlinks"><a href="../#how">How it works</a><a href="../#features">Features</a><a href="../support/">Support</a><a class="navbutton" href="../delete-account/">Delete account ↗</a></nav></div></header><main id="main"><section class="pagehero"><div class="wrap"><p class="eyebrow">— PRIVACY POLICY</p><h1>Privacy policy</h1><p>How SPLITORA is designed to handle information in local expense tracking and optional account-based synchronisation.</p></div></section><section class="content"><div class="wrap content-inner">
-<div class="notice"><b>Draft — not approved for public legal use.</b> This policy is based on the Android source and backend documentation inspected on 25 December 2026. The operator identity, privacy contact, processors, hosting regions, retention periods and live production configuration must be confirmed before launch. This is not legal advice.</div><p><b>Last updated:</b> 25 December 2026</p><div class="legal-nav"><a href="#controller">Operator</a><a href="#data">Information</a><a href="#local">Local use</a><a href="#sync">Online sync</a><a href="#rights">Your rights</a><a href="#retention">Retention</a><a href="#contact">Contact</a></div>
-<h2 id="controller">1. Who operates SPLITORA?</h2><p>SPLITORA is operated by <b>[LEGAL OPERATOR NAME AND POSTAL ADDRESS REQUIRED]</b>. The operator is responsible for deciding why and how personal information is processed. Privacy requests: <b>[MONITORED PRIVACY EMAIL REQUIRED]</b>. These details must be completed before publication.</p>
-<h2 id="data">2. Information that may be processed</h2><p>Depending on the features you choose, this may include:</p><ul><li>Group names, member display names and identifiers.</li><li>Expense descriptions, dates, amounts, currencies, payer contributions, participant shares, item allocations, adjustments and repayment records.</li><li>Account email address, authentication identifiers and session/security metadata when you register or sign in.</li><li>Receipt images and OCR suggestions that you choose to create on your device.</li><li>Invitation tokens and expiry/revocation information when invitation features are used.</li><li>Information you choose to provide to support.</li><li>Technical and security logs processed by hosting and infrastructure providers. Exact fields and retention must be confirmed against production settings.</li></ul>
-<h2 id="local">3. Local use</h2><p>Core expense tracking is designed to work offline without an account. Group and expense information is stored in app-private storage on your device. Receipt recognition is performed on-device. Receipt images, local file paths and OCR text are excluded from the current sync payload design. Clearing app data or uninstalling the app may remove local information; export anything you need first.</p>
-<h2 id="sync">4. Optional account and online sync</h2><p>If you register and explicitly enrol a group for sync, group, member, expense and repayment information needed for that group can be sent to the online service. Sync consent is associated with the account and group. Revoking consent stops future sync access but does not itself erase data already uploaded.</p><p>The project uses Supabase for authentication and database services. The source notes report migrations 001–027 deployed, but further source work and end-to-end Android verification remain outstanding. Confirm the live project region, processors, access controls and actual deployed data fields before launch.</p>
-<h2>5. Sharing and disclosure</h2><p>We do not sell personal information. Group members may see records you add to a group. Infrastructure providers may process data to host authentication, databases and the website. Information may also be disclosed where legally required or necessary to protect people and the service. A complete processor list, processing locations and contractual safeguards must be added before release.</p>
-<h2 id="rights">6. Your choices and rights</h2><p>You can use local features without an account and choose whether to enrol a group for sync. Depending on applicable law, you may have rights to access, correct, erase, restrict or object to processing, withdraw consent, or complain to a regulator. Rights and exceptions vary by jurisdiction.</p><p>For India, the Digital Personal Data Protection Act 2023 and Digital Personal Data Protection Rules 2025 have phased commencement; the operator must apply the provisions in force at the relevant time. For UK users, UK GDPR and the Data Protection Act 2018 may apply. Other countries may provide additional rights.</p>
-<h2 id="retention">7. Retention and deletion</h2><p>Local-only information remains on your device until you remove it or the app data is cleared. Server-side information should be kept only as long as necessary for its stated purpose, subject to applicable legal obligations and documented exceptions. The operator must set actual retention periods, backup expiry and deletion schedules before release.</p><p>Account deletion must remove the account and associated personal data that is not lawfully required to be retained. Limited records may need to be retained for legal compliance, security, fraud prevention or disputes, with restricted access and a defined expiry. The remote deletion workflow has not yet been verified as complete. See the <a href="../delete-account/">account deletion page</a>.</p>
-<h2>8. Security</h2><p>We aim to minimise data, use secure network connections and restrict access. No digital service can guarantee absolute security. Security requirements exist in the project source, but not all controls have been independently verified. Never send passwords, sign-in links, one-time codes or full payment-card details to support.</p>
-<h2>9. Children</h2><p>SPLITORA is not designed to knowingly collect children's personal information in breach of applicable age and parental-consent rules. The operator must confirm age restrictions and any required parental-consent measures for each launch market.</p>
-<h2>10. Changes</h2><p>We may update this policy when our service, practices or legal requirements change. The revised version should show its effective date and material changes should be communicated where required.</p>
-<h2 id="contact">11. Contact</h2><p>Operator: <b>[LEGAL OPERATOR NAME AND ADDRESS REQUIRED]</b><br>Privacy: <b>[MONITORED PRIVACY EMAIL REQUIRED]</b></p><p>Do not publish this page as final until all placeholders are replaced and a qualified reviewer has checked the actual data flows.</p></div></section></main><footer><div class="wrap foot-top"><a class="brand footbrand" href="../"><img src="../assets/splitora-mark.svg" alt="">SPLITORA</a><p>Every expense. Shared fairly.</p><nav><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a><a href="../support/">Support</a><a href="../delete-account/">Delete account</a></nav></div><div class="wrap foot-bottom"><span>© <span data-year>2026</span> SPLITORA</span><span>Thoughtful tools for sharing fairly.</span></div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101c2b">
+  <title>Privacy policy — SPLITORA</title>
+  <meta name="description" content="How SPLITORA handles local expense data, optional account sync, support and account information.">
+  <link rel="icon" href="../assets/splitora-mark.svg">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script defer src="../assets/js/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav"><a class="brand" href="../"><img src="../assets/splitora-mark.svg" alt="">SPLITORA</a><button class="menu" aria-expanded="false" aria-controls="navlinks">☰</button><nav id="navlinks"><a href="../#how">How it works</a><a href="../#features">Features</a><a href="../support/">Support</a><a class="navbutton" href="../delete-account/">Delete account ↗</a></nav></div></header>
+<main id="main">
+  <section class="pagehero"><div class="wrap"><p class="eyebrow">— PRIVACY POLICY</p><h1>Privacy policy</h1><p>Clear information about what stays on your phone, what may be synced, and how to exercise your privacy rights.</p></div></section>
+  <section class="content"><div class="wrap content-inner">
+    <div class="notice"><b>Pre-release privacy notice — legal operator details still need completion.</b> This notice reflects the SPLITORA Android source and linked Supabase project inspected on 25 December 2026. It must be reviewed against the final production build, live provider settings and launch countries before public release.</div>
+    <p><b>Last updated:</b> 25 December 2026</p>
+    <p><b>Privacy contact:</b> <a href="mailto:R.Navyrix@gmail.com">R.Navyrix@gmail.com</a></p>
+    <p><b>Operator:</b> SPLITORA is a software product operated by its project owner. The operator's full legal name and postal address must be added before commercial/public launch. You can contact the operator at the email above.</p>
+    <div class="legal-nav"><a href="#data">Data we handle</a><a href="#local">On your device</a><a href="#online">Online services</a><a href="#sharing">Sharing</a><a href="#retention">Retention</a><a href="#rights">Your rights</a><a href="#deletion">Deletion</a><a href="#contact">Contact</a></div>
+
+    <h2 id="data">1. Information SPLITORA handles</h2>
+    <p>The information depends on the features you choose. SPLITORA is designed to keep basic expense tracking local and to make online account sync optional.</p>
+    <ul>
+      <li><b>Local ledger data:</b> group and member names, expense descriptions, amounts, currencies, payer contributions, participant allocations, dates, adjustments, repayments and balances.</li>
+      <li><b>Receipt data:</b> receipt images and OCR text/candidates you choose to capture or import.</li>
+      <li><b>Account data:</b> email address, authentication provider/identifier, verification state, account status and session/security metadata when you sign in.</li>
+      <li><b>Synced group data:</b> group, member, expense and repayment records for a group only after you explicitly enrol that group in online sync.</li>
+      <li><b>Support data:</b> the category, short description and diagnostic code you submit through the in-app support/report feature. The support form is not designed for receipt or document attachments.</li>
+      <li><b>Optional diagnostics:</b> coarse daily aggregate sync counts and timing buckets only when you enable the relevant anonymous usage analytics preference.</li>
+      <li><b>Purchase information:</b> product identifiers, purchase state, expiry/acknowledgement metadata, order reference and a hash of the Google Play purchase token when you use subscriptions or in-app purchases. SPLITORA does not receive or store your full payment-card number.</li>
+      <li><b>Notifications and preferences:</b> in-app notification content, read state and notification-category preferences.</li>
+    </ul>
+
+    <h2 id="local">2. Information kept on your device</h2>
+    <p>Core groups, expenses, balances and receipt processing are designed to work offline. Local ledger records are stored in app-private Android storage. Receipt images are stored in the app's private files area. OCR runs on-device; receipt images, local file paths and OCR text are excluded from the current online sync payload.</p>
+    <p>Uninstalling the app or clearing its storage can remove local-only records and receipt files. Export anything you need before removing app data. Android backup is disabled in the current app manifest; do not rely on device backup as your only copy.</p>
+
+    <h2 id="online">3. Account, authentication and optional sync</h2>
+    <p>When you create an account or sign in, Supabase Auth processes the email/provider identity and session information needed to authenticate you. Email confirmation is required for protected cloud operations. Google sign-in is handled through Google OAuth and Supabase Auth when enabled.</p>
+    <p>Online group sync is a separate opt-in. When you enrol a group, the app sends the group, member, expense and repayment aggregates needed to synchronise that group. The server currently stores sync data in a Supabase project hosted in the EU West region. Sync consent can be revoked in the app. Revoking consent stops future sync operations; it does not by itself erase data already uploaded.</p>
+    <p>Cross-device group invitations and shared membership are not yet released. The current Android invitation feature is device-local and must not be treated as a public online invitation service.</p>
+
+    <h2>4. Analytics, diagnostics and support</h2>
+    <p>Usage analytics are opt-in and can be disabled in the Account screen. The current implementation is designed to record allowlisted screen/feature events and daily aggregate sync diagnostics, not receipt contents, OCR text, expense descriptions, participant names, precise location or advertising identifiers. If analytics are disabled, the app does not submit those usage events.</p>
+    <p>When you send a support report, its short summary and diagnostic category are stored for the support workflow. In-app messages addressed to your account may also be stored. Do not include passwords, magic links, one-time codes, payment credentials or private receipt images in a support report.</p>
+
+    <h2>5. Subscriptions, purchases and promotions</h2>
+    <p>Google Play processes payments and provides purchase verification information. SPLITORA's backend stores only the purchase metadata needed to verify ownership and manage entitlements, including a one-way hash of the purchase token. Payment processing and payment-card information remain with Google Play and its payment providers.</p>
+    <p>Reward, wallet and promotion features may process account identifiers, ledger entries, offer/redemption identifiers and eligibility state when those features are active. An invitation being created or accepted is not, by itself, a verified reward event.</p>
+
+    <h2 id="sharing">6. Who processes information</h2>
+    <ul>
+      <li><b>Supabase:</b> authentication and the optional online database/sync backend. The current SPLITORA project region is EU West.</li>
+      <li><b>Google:</b> Google OAuth sign-in and Google Play purchase processing when you use those features.</li>
+      <li><b>GitHub Pages:</b> hosting for this public website. GitHub may process standard request/security information under its own privacy terms.</li>
+    </ul>
+    <p>We do not sell personal information. Group members may see the shared records you intentionally add to a group once multi-user sharing is released. We may disclose information where required by law or to protect the service and users. A final processor/subprocessor list and transfer safeguards must be checked against the production contracts and settings before launch.</p>
+
+    <h2>7. Security</h2>
+    <p>The app is designed to minimise collection, keep receipts local, use TLS for network traffic, keep privileged backend keys out of the Android app and restrict database access through server-side authorization. No internet service can guarantee absolute security. Security controls and provider configurations should be reviewed again before release.</p>
+
+    <h2 id="retention">8. Retention</h2>
+    <p>Local-only information remains on your device until you delete it or clear app storage. Synced information is retained while needed to provide the feature and until account deletion or another valid deletion request, subject to legal, security and dispute-retention requirements. Supabase and Google may retain limited operational/security records under their own documented retention schedules. SPLITORA's final retention schedule and backup-expiry periods must be confirmed before commercial launch.</p>
+    <p>Account deletion records contain only a request reference, source, status and timestamps. They do not store your email, access token, receipt or expense payload. The Auth user reference is removed when the account is deleted.</p>
+
+    <h2 id="rights">9. Your privacy rights</h2>
+    <p>Depending on where you live and which law applies, you may have rights to access, correct, erase, restrict or object to processing, withdraw consent, receive a copy of certain data, and complain to a regulator. You can turn off optional analytics and revoke group sync consent in the app.</p>
+    <p>For users in India, the Digital Personal Data Protection Act 2023 and the Digital Personal Data Protection Rules 2025 have phased commencement; the provisions in force at the time of processing apply. For users in the United Kingdom, UK GDPR and the Data Protection Act 2018 may apply. Other jurisdictions may provide additional rights. This notice is not legal advice.</p>
+
+    <h2 id="deletion">10. Account and data deletion</h2>
+    <p>You can start account deletion from the Account screen in the app or from the <a href="../delete-account/">external account deletion page</a> without reinstalling the app. The service verifies that you control the account and then deletes the Auth account and associated server-side account data. Protected operator/admin accounts require a manual ownership transfer before deletion.</p>
+    <p>Deleting your online account does not remove local-only groups, expenses or receipt images stored on your phone. Remove those separately from the device if you want them deleted too. Some records may be retained where the law requires it; any such retention must be limited to the required purpose.</p>
+
+    <h2>11. Children</h2>
+    <p>SPLITORA is a general expense-sharing tool, not designed specifically for children. The operator must complete an age-appropriate privacy and consent review for each launch country before release.</p>
+
+    <h2 id="contact">12. Contact and complaints</h2>
+    <p>For privacy questions or requests, email <a href="mailto:R.Navyrix@gmail.com">R.Navyrix@gmail.com</a>. The operator's legal name, postal address and any jurisdiction-specific representative/grievance contact must be added before launch. You may also complain to the data-protection regulator responsible for your location.</p>
+  </div></section>
+</main>
+<footer><div class="wrap foot-top"><a class="brand footbrand" href="../"><img src="../assets/splitora-mark.svg" alt="">SPLITORA</a><p>Every expense. Shared fairly.</p><nav><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a><a href="../support/">Support</a><a href="../delete-account/">Delete account</a></nav></div><div class="wrap foot-bottom"><span>© <span data-year>2026</span> SPLITORA</span><span>Thoughtful tools for sharing fairly.</span></div></footer>
+</body></html>
