@@ -154,3 +154,15 @@
 - [ ] Terms/privacy still need the operator's full legal name, postal address, home jurisdiction and qualified review. The known email contact is now included.
 - [ ] Cross-device invitations remain device-local until a membership/record-authorship permission model is approved and all sync RPCs are upgraded together.
 - [ ] Verified App Links cannot use this project-site path because assetlinks.json must be at the host root; SIGHTLOOM root remains untouched.
+
+
+## Repository merge check and Pages workflow repair — 2026-12-25
+
+- [x] User reported merging the website changes; inspected GitHub branch refs and compared `main` against `feature/premium-website-foundation` instead of assuming the merge completed.
+- [x] Current branch comparison: feature branch is 16 commits ahead and 1 commit behind `main`; `main` still has the older informational-only account deletion page and external Google Fonts import. The full implementation has NOT reached `main` as of this check.
+- [x] Fixed a real CI bug: the local-link checker treated project-site root paths `/Splitora-Website/...` as host-root paths in the runner. It now maps the project-site prefix to repository files.
+- [x] Updated Pages workflow to run on both `main` and `feature/premium-website-foundation` pushes plus manual dispatch.
+- [x] GitHub Actions build job for commit d543c22bdcbcc8aea8c961edbb5fb361206cecc9: PASS (required files, JavaScript syntax, local HTML links/anchors, sitemap XML, assetlinks JSON, site artifact build and upload).
+- [ ] GitHub Actions deploy job remains FAILED because GitHub Pages is not enabled/configured for this repository; deployment must be re-run after a repository admin sets Settings -> Pages -> Source to GitHub Actions.
+- [ ] Feature branch is not merged into main; do not overwrite main or claim the site is live.
+- [ ] Website deployment and external deletion flow remain unverified until Pages and Supabase Auth redirect configuration are set.
