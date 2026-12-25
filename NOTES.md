@@ -137,3 +137,20 @@
 - Android Gradle build, unit/instrumentation tests, lint and device test NOT RUN, preserving the project's deferred final verification gate.
 - Website browser test, email delivery, redirect allowlist, live deletion request, consumer account deletion, App Links device verification and legal review NOT RUN.
 - No changes to SIGHTLOOM repository/domain, no merge into Android main, no public PR and no paid service introduced.
+
+
+## Account deletion hardening — 2026-12-25
+
+- [x] Account deletion page now requires a one-time Supabase magic-link callback of type magiclink before showing the confirmation control.
+- [x] The page uses direct HTTPS Auth/Functions requests, keeps the access token in page memory only, clears the URL fragment, and sets no-referrer plus a restrictive Content-Security-Policy.
+- [x] Removed Google Fonts network import; local system fonts are used.
+- [x] In-app Account screen now links to the external deletion page.
+- [x] Hosted SQL security regression checks: 14 passed, 0 failed, including private RLS, grants, operator account protection and automatic recovery schedule.
+- [x] Hosted pg_cron job recovers deletion requests left pending for more than 30 minutes.
+- [x] Edge Function request-account-deletion is deployed ACTIVE version 2 with verify_jwt=true.
+- [ ] Add the exact deletion page URL to Supabase Auth redirect allowlist before magic-link testing.
+- [ ] Test email delivery and the full flow with a disposable non-admin account; current two Auth users are protected owners and were not deleted.
+- [ ] GitHub Pages publishing source still needs to be set to GitHub Actions by a repository admin. Build artifact can be produced, but deployment fails until Pages is enabled.
+- [ ] Terms/privacy still need the operator's full legal name, postal address, home jurisdiction and qualified review. The known email contact is now included.
+- [ ] Cross-device invitations remain device-local until a membership/record-authorship permission model is approved and all sync RPCs are upgraded together.
+- [ ] Verified App Links cannot use this project-site path because assetlinks.json must be at the host root; SIGHTLOOM root remains untouched.
