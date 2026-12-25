@@ -46,7 +46,7 @@ Do not use the SIGHTLOOM website or domain for SPLITORA. Android checks the Digi
 
 ## Technology and privacy
 
-Static HTML, CSS and JavaScript; no build tool, analytics, cookies or paid runtime service. Google Fonts are loaded externally as progressive enhancement; system fallbacks are included. Self-host fonts if a fully self-contained site is required. Do not add credentials or personal data to this public repository.
+Static HTML, CSS and JavaScript; no build tool, analytics, tracking pixels, cookies or paid runtime service. System font stacks are used; the site makes no third-party font request. The deletion page makes direct HTTPS requests to Supabase Auth and the request-account-deletion Edge Function using the public publishable key. The publishable key is not a secret; no service-role key is present in the website. Do not add credentials or personal data to this public repository.
 
 No open-source licence is granted unless the repository owner adds one.
 
