@@ -196,3 +196,10 @@
 - [x] Added deletion-request handling expectations: proportionate identity checks, one-month UK response target subject to lawful extensions/exemptions, processor/recipient notification review and documented backup retention/put-beyond-use schedule.
 - [x] Added a support fallback for users who cannot access their account email; explicitly warns users not to email credentials, magic links, tokens or identity documents unsolicited.
 - [ ] Legal pages remain pre-release drafts until the operator's full legal name, postal address, jurisdiction, processor/transfer details, retention schedule and qualified legal review are completed.
+
+
+### Comprehensive legal launch checklist — 2026-12-25
+
+- [x] Added LEGAL_LAUNCH_CHECKLIST.md covering operator identity, data inventory, purposes/lawful bases, providers/transfers, retention, deletion, India/UK/EU/US market review, Google Play, App Links, terms and public invitations.
+- [x] Linked the checklist from README.
+- [ ] All open legal and operational checklist items remain release blockers; no claim of full privacy-law compliance is made.
