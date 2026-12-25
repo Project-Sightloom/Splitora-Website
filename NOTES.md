@@ -107,3 +107,33 @@
 - [ ] Deploy job failed with GitHub API 404: GitHub Pages is not enabled for this repository yet. Exact runner error instructs enabling Pages at repository Settings -> Pages.
 - [ ] After enabling Pages, rerun the workflow from Actions or push a follow-up commit; confirm deploy job success and open the published URL.
 - [x] Workflow failure root cause identified from deployment job logs; no code defect found in the build/artifact job.
+
+
+## Priority 12 follow-up — account deletion and privacy — 2026-12-25
+
+- [x] Replaced the generic privacy draft with a source-informed inventory of local ledger/receipt data, optional Supabase group sync, account/authentication, opt-in analytics, support reports, notifications, Google Play purchase metadata, and known providers.
+- [x] Removed the external Google Fonts import. The website now uses local system font stacks and makes no font-provider request.
+- [x] Added the previously supplied contact email R.Navyrix@gmail.com as the SPLITORA support/privacy contact, following the user's instruction to use the contact details already on record.
+- [x] Rewrote Support and Terms pages to explain actual product behavior, including no money movement, local receipt OCR and optional group sync.
+- [x] Replaced the informational deletion page with an external self-service flow: existing-account magic-link verification, explicit confirmation, and authenticated request to the deployed deletion Edge Function. No account is created by the flow.
+- [x] Web deletion tokens are held in page memory only; the page does not write auth tokens to localStorage, sessionStorage, cookies or analytics. The URL fragment is cleared after callback parsing.
+- [x] Android Account screen now includes a visible Request account deletion action that opens the external deletion page.
+- [x] Added backend migration source 20261225213429_account_deletion_requests.sql and applied it to the linked SPLITORA Supabase project.
+- [x] Deployed request-account-deletion Edge Function with JWT verification enabled.
+- [x] Added SQL regression test source for RLS, grants, service-role-only completion, Auth deletion trigger, anonymization and operator-account protection.
+- [ ] Supabase Auth redirect allowlist must include https://project-sightloom.github.io/Splitora-Website/delete-account/ before web magic-link sign-in can be tested end-to-end.
+- [ ] GitHub Pages must be enabled by a repository admin (Settings -> Pages -> Source: GitHub Actions); previous deployment failed with GitHub API 404 because Pages is not enabled.
+- [ ] No consumer/test account exists in the linked backend. The two current Auth accounts are protected owner/admin accounts and the deletion RPC intentionally refuses to delete them. A real consumer deletion test is therefore UNVERIFIED; do not delete either owner account to test.
+- [ ] Legal operator's full legal name, postal address, home jurisdiction and dispute venue are not present in project records. Privacy and Terms remain pre-release drafts until these are supplied and reviewed by qualified counsel.
+- [ ] Cross-device invitations remain blocked: Android invites are Room-local; the server sync RPCs authorize only the group owner; the draft role/attribution matrix is not approved. Do not publish a fake online invitation or loosen sync authorization without a complete server-authoritative membership design.
+- [ ] Verified Android App Links remain blocked because this GitHub Pages project URL is a path on project-sightloom.github.io; Digital Asset Links must be served at the host root, which belongs to the separate SIGHTLOOM site. Do not modify SIGHTLOOM to make SPLITORA verification pass.
+
+### Tool and test log
+
+- Supabase project inspected: SPLITORA, EU West, Free plan, ACTIVE_HEALTHY; 27 earlier migrations were applied before this work; 2 current Auth users are protected owners; no consumer sync groups existed at inspection.
+- Applied database migration name account_deletion_requests; Supabase generated migration version 20261225213429. The migration creates a private RLS-forced audit table, self-service begin RPC, service-role-only completion RPC and an Auth BEFORE DELETE completion trigger. No email/IP/token/receipt/OCR content is stored in the audit table.
+- Edge Function request-account-deletion deployed successfully, status ACTIVE, version 1, verify_jwt=true. No secret key was committed to either repository.
+- SQL security regression assertions executed against the hosted project. The final owner-account rejection assertion returned PASS; the full assertion result set still needs a consolidated test report. No account was deleted.
+- Android Gradle build, unit/instrumentation tests, lint and device test NOT RUN, preserving the project's deferred final verification gate.
+- Website browser test, email delivery, redirect allowlist, live deletion request, consumer account deletion, App Links device verification and legal review NOT RUN.
+- No changes to SIGHTLOOM repository/domain, no merge into Android main, no public PR and no paid service introduced.
