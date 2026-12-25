@@ -44,6 +44,10 @@ Do not use the SIGHTLOOM website or domain for SPLITORA. Android checks the Digi
 - In repository Settings -> Pages, select GitHub Actions as the publishing source; then verify the Pages workflow and live URL.
 - Test all routes, responsive layouts, accessibility and broken links.
 
+## Legal launch checklist
+
+See [LEGAL_LAUNCH_CHECKLIST.md](LEGAL_LAUNCH_CHECKLIST.md) for the full operator, data inventory, provider, transfer, retention, deletion, Google Play, App Links and invitation release gates. This is a working checklist, not legal advice.
+
 ## Technology and privacy
 
 Static HTML, CSS and JavaScript; no build tool, analytics, tracking pixels, cookies or paid runtime service. System font stacks are used; the site makes no third-party font request. The deletion page makes direct HTTPS requests to Supabase Auth and the request-account-deletion Edge Function using the public publishable key. The publishable key is not a secret; no service-role key is present in the website. Do not add credentials or personal data to this public repository.
