@@ -41,6 +41,7 @@
   async function verifyReturnedMagicLink() {
     const params = new URLSearchParams(window.location.hash.replace(/^#/, ""));
     const token = params.get("access_token");
+    const flowType = params.get("type");
     const errorDescription = params.get("error_description") || params.get("error");
 
     if (errorDescription) {
@@ -49,6 +50,11 @@
       return;
     }
     if (!token) return;
+    if (flowType !== "magiclink") {
+      clearUrlFragment();
+      setStatus("This is not a valid SPLITORA account sign-in link. Request a new deletion sign-in link.", "error");
+      return;
+    }
 
     clearUrlFragment();
     accessToken = token;
