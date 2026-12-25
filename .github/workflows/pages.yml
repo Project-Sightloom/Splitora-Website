@@ -3,6 +3,7 @@ name: Publish SPLITORA website
 on:
   push:
     branches:
+      - main
       - feature/premium-website-foundation
   workflow_dispatch:
 
@@ -83,7 +84,15 @@ jobs:
                   parts = urlsplit(link)
                   if not parts.scheme and not parts.netloc:
                       raw_path = unquote(parts.path)
-                      target = (page.parent / raw_path) if raw_path else page
+                      # GitHub Pages project sites have a repository-name base path.
+                      # Resolve both root-relative project URLs and ordinary page-relative URLs.
+                      if raw_path.startswith("/Splitora-Website/"):
+                          raw_path = raw_path[len("/Splitora-Website/"):]
+                          target = Path(raw_path)
+                      elif raw_path.startswith("/"):
+                          target = Path(raw_path.lstrip("/"))
+                      else:
+                          target = (page.parent / raw_path) if raw_path else page
                       target = target.resolve()
                       if target.is_dir():
                           target = target / "index.html"
