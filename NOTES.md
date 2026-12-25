@@ -187,3 +187,12 @@
 - [x] Account-deletion hosted SQL security suite updated and re-run on the linked backend: 15 passed, 0 failed after the operator/audit foreign-key guard migration.
 - [x] The in-app deletion entry point exists only on Android branch feature/priority12-account-deletion; it is not in Android main and has not been built or device-tested.
 - [ ] Android account-deletion branch is 15 commits ahead and 5 commits behind feature/supabase-android-client; it needs a safe sync/review before integration. Do not merge to Android main.
+
+
+### Privacy and deletion-page legal hardening — 2026-12-25
+
+- [x] Added an explicit UK/EEA lawful-basis review section. It lists only proposed starting points and clearly requires operator/privacy-adviser approval before launch; no final legal basis is asserted.
+- [x] Added international-transfer review requirement: verify actual Supabase/Google processing locations, processor roles, DPAs and transfer safeguards. EU West database region is not presented as proof that every provider operation stays in-region.
+- [x] Added deletion-request handling expectations: proportionate identity checks, one-month UK response target subject to lawful extensions/exemptions, processor/recipient notification review and documented backup retention/put-beyond-use schedule.
+- [x] Added a support fallback for users who cannot access their account email; explicitly warns users not to email credentials, magic links, tokens or identity documents unsolicited.
+- [ ] Legal pages remain pre-release drafts until the operator's full legal name, postal address, jurisdiction, processor/transfer details, retention schedule and qualified legal review are completed.
