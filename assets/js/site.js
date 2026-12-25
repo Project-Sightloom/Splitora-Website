@@ -1,1 +1,36 @@
-(()=>{const b=document.querySelector('.menu'),n=document.querySelector('#navlinks');if(b&&n){b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',String(o));n.classList.toggle('open',o)});n.addEventListener('click',e=>{if(e.target.closest('a')){b.setAttribute('aria-expanded','false');n.classList.remove('open')}});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('open')){b.setAttribute('aria-expanded','false');n.classList.remove('open');b.focus()}})}document.querySelectorAll('[data-year]').forEach(x=>x.textContent=new Date().getFullYear())})();
+(() => {
+  "use strict";
+
+  const button = document.querySelector(".menu");
+  const navigation = document.querySelector("#navlinks");
+
+  if (button && navigation) {
+    const setExpanded = (expanded) => {
+      button.setAttribute("aria-expanded", String(expanded));
+      button.setAttribute(
+        "aria-label",
+        expanded ? "Close navigation menu" : "Open navigation menu"
+      );
+      navigation.classList.toggle("open", expanded);
+    };
+
+    button.addEventListener("click", () => {
+      setExpanded(button.getAttribute("aria-expanded") !== "true");
+    });
+
+    navigation.addEventListener("click", (event) => {
+      if (event.target.closest("a")) setExpanded(false);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && button.getAttribute("aria-expanded") === "true") {
+        setExpanded(false);
+        button.focus();
+      }
+    });
+  }
+
+  document.querySelectorAll("[data-year]").forEach((element) => {
+    element.textContent = String(new Date().getFullYear());
+  });
+})();
