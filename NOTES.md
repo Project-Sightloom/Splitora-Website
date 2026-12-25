@@ -75,3 +75,27 @@
 - README corrected to include deployment, App Links and launch gates.
 - assetlinks.json is valid JSON but currently an empty array; this deliberately does not verify any app association.
 - Browser rendering, Lighthouse, screen-reader, live HTTPS, GitHub Pages, real device App Links and legal review: NOT RUN.
+
+
+## Continued work — GitHub Pages preparation
+
+- [x] Added .github/workflows/pages.yml for a static GitHub Pages deployment from feature/premium-website-foundation on push or manual dispatch.
+- [x] Workflow validates required public files and parses .well-known/assetlinks.json as a JSON array before packaging.
+- [x] Workflow stages only intended public website files (not repository notes/README/workflow source) and explicitly includes .well-known/assetlinks.json in the Pages artifact.
+- [x] Added a branded 404 page.
+- [x] Added robots.txt and sitemap.xml for the agreed project Pages URL.
+- [x] Updated README with the one-time GitHub Pages setting: Settings -> Pages -> Source -> GitHub Actions.
+- [ ] GitHub Pages setting must still be enabled by a repository admin; connector does not expose repository Pages administration.
+- [ ] Workflow deployment run and live URL remain UNVERIFIED until Pages is enabled.
+- [ ] assetlinks.json remains []: syntactically valid placeholder only, not an Android App Links association.
+- [ ] Privacy and Terms remain drafts pending legal operator identity, postal address, monitored contacts, jurisdiction and qualified legal review.
+- [ ] Account deletion page remains informational only; remote deletion request and purge workflow are not operational.
+- [ ] Invitation landing page remains informational only; cross-device invite redemption is not implemented.
+
+### Tool and verification log
+
+- Official GitHub Pages documentation reviewed for branch/Actions publishing and required workflow structure: PASS.
+- GitHub Actions workflow added using official Pages artifact/deploy actions; no third-party build dependencies added.
+- Static site build workflow has not yet run on GitHub; deployment is UNVERIFIED.
+- No Android source, database schema, backend credentials, or SIGHTLOOM repository was changed.
+- No merge into main was performed.
