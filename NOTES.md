@@ -99,3 +99,11 @@
 - Static site build workflow has not yet run on GitHub; deployment is UNVERIFIED.
 - No Android source, database schema, backend credentials, or SIGHTLOOM repository was changed.
 - No merge into main was performed.
+
+
+## GitHub Actions verification — 2026-12-25
+
+- [x] Pages workflow build job completed successfully: required-file validation, JSON parsing, static-site staging and artifact upload all PASS.
+- [ ] Deploy job failed with GitHub API 404: GitHub Pages is not enabled for this repository yet. Exact runner error instructs enabling Pages at repository Settings -> Pages.
+- [ ] After enabling Pages, rerun the workflow from Actions or push a follow-up commit; confirm deploy job success and open the published URL.
+- [x] Workflow failure root cause identified from deployment job logs; no code defect found in the build/artifact job.
