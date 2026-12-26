@@ -360,3 +360,6 @@
 - Scope: SPLITORA website only; Android and SIGHTLOOM untouched.
 - Tools: GitHub repository source inspection and branch commits; existing HTML/CSS only.
 - Cost: ₹0.
+
+## 26 December 2026 — Private Android invitation fallback
+- Updated invitations/index.html and added invitations/invite.js. Fragment-only opaque token, no server lookup, no preview or automatic join. Copy or paste into Groups. Public installation remains unavailable. Four Node VM cases passed. Device clipboard and published hosting pending verification.
