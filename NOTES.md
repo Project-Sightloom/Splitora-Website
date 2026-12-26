@@ -203,3 +203,25 @@
 - [x] Added LEGAL_LAUNCH_CHECKLIST.md covering operator identity, data inventory, purposes/lawful bases, providers/transfers, retention, deletion, India/UK/EU/US market review, Google Play, App Links, terms and public invitations.
 - [x] Linked the checklist from README.
 - [ ] All open legal and operational checklist items remain release blockers; no claim of full privacy-law compliance is made.
+
+
+## Website publication — 2026-12-26
+
+- [x] User explicitly approved publishing the SPLITORA website; merged website PR #2 into website repository main using squash merge.
+- [x] Merge commit: 0479a8ef092899ebc8def3d1803414fda7d4c379.
+- [x] Website changes are now in main. This did not modify the SIGHTLOOM website repository or Android repository/main.
+- [x] Latest pre-merge Pages workflow: static build job PASS; deploy job FAILED because GitHub Pages is not enabled/configured for this repository (GitHub deployment API 404).
+- [ ] Post-merge workflow run 51892508663 on main was queued at last check; deployment is NOT YET VERIFIED.
+- [ ] Repository admin must enable Settings -> Pages -> Build and deployment -> Source: GitHub Actions, then rerun workflow if needed.
+- [ ] Verify public HTTPS pages, account-deletion magic-link redirect and email flow after hosting is live.
+- [ ] Privacy/Terms are published as drafts with the known support email only; operator/jurisdiction/legal review remains outstanding. No personal home address was added.
+- [ ] Account deletion, cross-device invitations and Android App Links remain operational launch gates as described above.
+
+### Publication tool and test log
+
+- GitHub PR read: PASS; PR #2 open, mergeable, head SHA 0ccf91839608933157848af6e46f372c95b1d1a6.
+- GitHub merge PR #2: PASS; squash merge completed with expected head SHA.
+- GitHub Actions pre-merge latest run: build PASS; deploy FAIL due to Pages configuration, not a static-site build failure.
+- GitHub Actions main run: queued at verification time; outcome UNVERIFIED.
+- Live website URL and legal completeness: UNVERIFIED.
+- Cost: ₹0; no paid hosting/domain/service introduced.
