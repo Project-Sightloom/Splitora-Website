@@ -6,6 +6,7 @@ on:
       - main
       - feature/premium-website-foundation
       - feature/animated-homepage
+      - feature/rounded-animated-cards
   workflow_dispatch:
 
 permissions:
