@@ -238,3 +238,17 @@
 - [ ] Verify visual behavior on real mobile browsers; not yet performed.
 - Tool choices: native CSS transitions/animations, IntersectionObserver and vanilla JavaScript only; no dependency, analytics or paid service added.
 - Cost: ₹0.
+
+
+## Animated homepage merged — 2026-12-26
+
+- [x] User explicitly approved merging and publishing the animated homepage.
+- [x] Merged PR #3 into website main using squash merge.
+- [x] Merge commit: abc3460bc52294a80b34bce2a45bca46306ebbb7.
+- [x] Interactive feature tabs, accessible keyboard controls, animated reveals and card/hero interactions are now in main.
+- [x] Reduced-motion preferences are respected; implementation uses native CSS and vanilla JavaScript without new dependencies or trackers.
+- [x] PR branch build job passed; its deploy job failed while running from the feature branch. Deployment must be verified from main after merge.
+- [ ] Main-branch post-merge Pages deployment run not yet visible at first check; live update remains UNVERIFIED until main deploy succeeds and public page is checked.
+- [ ] Real-device visual/accessibility testing remains outstanding.
+- Tool choices: GitHub PR merge, GitHub Actions workflow, native browser APIs; no paid services.
+- Cost: ₹0.
