@@ -315,3 +315,18 @@
 - [x] Added a final, higher-priority hero-only rounded-corner override (32px desktop, 28px mobile, 25px narrow mobile) and clipped the card to the same radius.
 - [ ] New main workflow and live browser refresh still pending; do not call finished until both pass and user confirms visual result.
 - User reported visible receipt still square; this is treated as unresolved until verified in their browser.
+
+
+## Coin rewards section — 2026-12-26
+
+- [x] Read the current website homepage, shared stylesheet and engineering notes before editing.
+- [x] Added a dedicated public-facing Rewards section to the SPLITORA homepage; no admin console, admin controls or admin terminology added.
+- [x] Added four user-facing earning examples: starter reward, eligible completed bills/confirmed payments, profile milestones and optional rewarded ads.
+- [x] Added coin-wallet illustration and subscription-time redemption explanation.
+- [x] Added clear disclosure: coins are non-cash in-app points; earning/redemption depend on active rules and availability. Did not advertise referral or group-settlement rewards as live.
+- [x] Added responsive rounded reward cards, subtle motion and reduced-motion support; no JS, external libraries, tracking or paid service added.
+- [x] Created isolated branch `feature/website-rewards-coins` from website main. Android and SIGHTLOOM repositories untouched.
+- [ ] Run static HTML/CSS/link/accessibility checks and GitHub Actions workflow.
+- [ ] Review preview on phone and desktop; confirm deployed result before merge/publish.
+- Tools: GitHub repository read/write; existing HTML/CSS only.
+- Cost: ₹0.
