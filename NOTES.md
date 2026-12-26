@@ -305,3 +305,13 @@
 - [ ] Feature-branch deploy job failed; verify the post-merge main deployment separately.
 - [ ] Real-device browser rendering remains UNVERIFIED.
 - Scope: website only; no Android or SIGHTLOOM changes. Cost ₹0.
+
+
+## Follow-up: force fresh hero card stylesheet — 2026-12-26
+
+- [x] Rechecked deployed main workflow 51896850979: both build and deploy jobs succeeded.
+- [x] Found the public homepage HTML still referenced the unversioned stylesheet URL, so browsers could retain an older cached CSS file.
+- [x] Added a versioned CSS query string to the homepage stylesheet link to force cache refresh.
+- [x] Added a final, higher-priority hero-only rounded-corner override (32px desktop, 28px mobile, 25px narrow mobile) and clipped the card to the same radius.
+- [ ] New main workflow and live browser refresh still pending; do not call finished until both pass and user confirms visual result.
+- User reported visible receipt still square; this is treated as unresolved until verified in their browser.
