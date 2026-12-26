@@ -102,3 +102,80 @@
   .feature.reveal.is-visible{animation:none}
   .feature:hover,.feature:focus-within{transform:none;box-shadow:0 8px 24px rgba(25,39,42,.055)}
 }
+
+
+/* Hero receipt: make the main illustration feel like a premium floating card. */
+.art{perspective:1100px;isolation:isolate}
+.receipt{
+  z-index:1;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.82);
+  border-radius:30px;
+  background:linear-gradient(145deg,#fffefa 0%,#fbf9f2 58%,#f2eee5 100%);
+  box-shadow:0 34px 75px rgba(0,0,0,.34),0 12px 24px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.95);
+  transform:rotate(1.1deg) translateY(0);
+  transform-style:preserve-3d;
+  animation:receipt-hover 7s ease-in-out infinite;
+  transition:box-shadow .5s ease,transform .5s cubic-bezier(.2,.75,.25,1);
+}
+.receipt::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  pointer-events:none;
+  background:linear-gradient(125deg,rgba(255,255,255,.68),transparent 30%,transparent 72%,rgba(188,169,132,.1));
+}
+.receipt>*{position:relative;z-index:1}
+.receipt-head{padding-bottom:3px}
+.receipt-head>b{border-radius:10px}
+.receipt hr{border-top-color:#d9d5ca}
+.receipt .person{border-radius:14px;padding:12px 9px;transition:background .3s ease,transform .3s ease}
+.receipt .person:hover{background:rgba(215,231,222,.42);transform:translateX(3px)}
+.receipt .person i{width:34px;height:34px}
+.receipt-foot{padding-top:2px}
+.chip{
+  z-index:3;
+  right:-2%;
+  bottom:35px;
+  border:1px solid rgba(164,204,190,.5);
+  border-radius:18px;
+  padding:17px 20px;
+  background:linear-gradient(135deg,#294557,#172c3b);
+  box-shadow:0 20px 45px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.12);
+  animation:chip-hover 5.5s ease-in-out infinite;
+  transition:transform .35s ease,box-shadow .35s ease;
+}
+.art:hover .receipt{transform:rotate(0deg) translateY(-7px);box-shadow:0 42px 90px rgba(0,0,0,.4),0 16px 30px rgba(0,0,0,.2)}
+.art:hover .chip{transform:translateY(-7px) rotate(-1deg);box-shadow:0 26px 54px rgba(0,0,0,.38)}
+.seal{z-index:2;backdrop-filter:blur(2px);background:rgba(16,28,43,.18);border-radius:50%;box-shadow:0 5px 22px rgba(0,0,0,.08)}
+@keyframes receipt-hover{
+  0%,100%{transform:rotate(1.1deg) translateY(0)}
+  50%{transform:rotate(.1deg) translateY(-9px)}
+}
+@keyframes chip-hover{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-7px)}
+}
+@media(max-width:700px){
+  .art{min-height:clamp(390px,112vw,560px);padding:22px 0 34px}
+  .receipt{width:min(100%,430px);padding:clamp(19px,5vw,27px);border-radius:26px}
+  .receipt>strong{font-size:clamp(29px,8vw,36px)}
+  .receipt .person{grid-template-columns:34px minmax(0,1fr) auto;gap:8px;padding:10px 5px}
+  .receipt .person>strong{font-size:clamp(9px,2.8vw,11px)}
+  .chip{right:-1%;bottom:22px;max-width:78%;padding:14px 16px;border-radius:16px}
+  .seal{left:-1%;top:12px;width:68px;height:68px}
+}
+@media(max-width:390px){
+  .art{min-height:370px}
+  .receipt{padding:17px 16px;border-radius:23px}
+  .receipt>p{margin-top:18px}
+  .receipt .person{padding:8px 3px}
+  .chip{font-size:19px;padding:12px 13px}
+}
+@media(prefers-reduced-motion:reduce){
+  .receipt,.chip{animation:none!important}
+  .receipt{transform:rotate(0)}
+  .receipt .person{transition:none}
+  .art:hover .receipt,.art:hover .chip{transform:none}
+}
