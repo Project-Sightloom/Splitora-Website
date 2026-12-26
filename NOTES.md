@@ -252,3 +252,16 @@
 - [ ] Real-device visual/accessibility testing remains outstanding.
 - Tool choices: GitHub PR merge, GitHub Actions workflow, native browser APIs; no paid services.
 - Cost: ₹0.
+
+
+## Rounded animated homepage cards — 2026-12-26
+
+- [x] Updated homepage feature cards with generous rounded corners (28–32px desktop, 25px mobile).
+- [x] Added layered gradient highlights, soft depth/shadows, subtle floating accent and smoother hover/focus movement.
+- [x] Added entrance animation and internal content movement; retained filter-tab behavior.
+- [x] Added touch/mobile sizing and reduced-motion overrides.
+- [x] Isolated on `feature/rounded-animated-cards`; website main only after reviewed PR merge. Android and SIGHTLOOM untouched.
+- [ ] GitHub Actions build/deploy verification and live URL check pending.
+- [ ] Real-device visual testing remains UNVERIFIED.
+- Tools: GitHub branch/PR, existing CSS only; no dependency, tracking or paid service.
+- Cost: ₹0.
