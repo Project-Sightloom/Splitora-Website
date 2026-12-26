@@ -179,3 +179,19 @@
   .receipt .person{transition:none}
   .art:hover .receipt,.art:hover .chip{transform:none}
 }
+
+
+/* Final hero receipt override: ensure the deployed hero visibly has rounded corners. */
+.art .receipt{
+  border-radius:32px !important;
+  clip-path:inset(0 round 32px);
+  box-shadow:0 34px 75px rgba(0,0,0,.34),0 12px 24px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.95) !important;
+}
+.art .chip{border-radius:20px !important}
+@media(max-width:700px){
+  .art .receipt{border-radius:28px !important;clip-path:inset(0 round 28px)}
+  .art .chip{border-radius:18px !important}
+}
+@media(max-width:390px){
+  .art .receipt{border-radius:25px !important;clip-path:inset(0 round 25px)}
+}
