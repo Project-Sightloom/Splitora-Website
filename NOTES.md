@@ -225,3 +225,16 @@
 - GitHub Actions main run: queued at verification time; outcome UNVERIFIED.
 - Live website URL and legal completeness: UNVERIFIED.
 - Cost: ₹0; no paid hosting/domain/service introduced.
+
+
+## Animated homepage enhancement — 2026-12-26
+
+- [x] Added interactive feature filter tabs: All features, Splitting, Receipts and Everyday.
+- [x] Added accessible tab semantics, selected state, focus management and arrow/Home/End keyboard navigation.
+- [x] Added subtle entrance reveals, hero receipt/chip movement and feature-card hover/tap-friendly feedback.
+- [x] Added reduced-motion handling; animations are disabled when the device requests reduced motion.
+- [x] Kept the work isolated on `feature/animated-homepage`; no direct change to website main, Android or SIGHTLOOM.
+- [ ] Run JavaScript syntax, HTML structure/link, CSS balance and GitHub Actions checks before opening the review PR.
+- [ ] Verify visual behavior on real mobile browsers; not yet performed.
+- Tool choices: native CSS transitions/animations, IntersectionObserver and vanilla JavaScript only; no dependency, analytics or paid service added.
+- Cost: ₹0.
