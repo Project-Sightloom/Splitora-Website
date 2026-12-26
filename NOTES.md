@@ -360,3 +360,19 @@
 - Scope: SPLITORA website only; Android and SIGHTLOOM untouched.
 - Tools: GitHub repository source inspection and branch commits; existing HTML/CSS only.
 - Cost: ₹0.
+
+
+## 26 December 2026 — Search engine discoverability (SPLITORA website)
+
+- [x] Reviewed the existing GitHub Pages site, robots.txt, sitemap.xml and public information pages before editing.
+- [x] Preserved the existing robots.txt crawl permission and SPLITORA sitemap location.
+- [x] Added canonical URLs to the homepage, privacy, terms, support and account-deletion pages.
+- [x] Added Open Graph and Twitter sharing metadata plus SoftwareApplication structured data to the homepage.
+- [x] Refreshed sitemap last-modified dates and excluded the invitation landing page because it explicitly carries noindex and contains private invitation handling.
+- [x] Did not touch the separate SIGHTLOOM website repository or its app-ads.txt.
+- [ ] Google Search Console ownership verification and sitemap submission require the owner's account access; not completed here.
+- [ ] Bing Webmaster Tools site verification and sitemap submission require the owner's account access; not completed here.
+- [ ] Search indexing and ranking are not guaranteed and remain UNVERIFIED. Public page fetch through the web viewer was unavailable during this task.
+- Tools: GitHub repository file inspection/update; official Google Search Central and Bing Webmaster guidance reviewed.
+- Cost: ₹0.
+- Next: verify the exact GitHub Pages URLs load, add/verify the SPLITORA URL-prefix property in Google Search Console and Bing Webmaster Tools, then submit `sitemap.xml`.
