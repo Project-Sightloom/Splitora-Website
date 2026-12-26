@@ -278,3 +278,17 @@
 - [ ] Real mobile device visual test remains UNVERIFIED.
 - Scope: website only; no Android or SIGHTLOOM changes.
 - Cost: ₹0.
+
+
+## Hero receipt card polish — 2026-12-26
+
+- [x] Read existing homepage hero markup and CSS before editing; retained the existing receipt content and layout.
+- [x] Applied rounded 23–30px receipt corners, layered soft shadows, subtle glossy gradient and refined borders.
+- [x] Added gentle floating receipt and settlement-chip motion, with hover lift and restrained row feedback.
+- [x] Improved mobile card sizing, spacing and chip placement for narrow screens.
+- [x] Added reduced-motion overrides; no JS, external libraries, tracking or network requests added.
+- [ ] GitHub Actions build/deploy and live rendering checks pending.
+- [ ] Real-device visual check remains UNVERIFIED.
+- Scope: SPLITORA website homepage only; Android and SIGHTLOOM untouched.
+- Tool choices: existing CSS + GitHub branch/PR workflow.
+- Cost: ₹0.
