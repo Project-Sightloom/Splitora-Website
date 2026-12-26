@@ -346,3 +346,17 @@
 - Tool choices: GitHub source inspection and branch-based HTML/CSS edits; no new dependencies or external services.
 - Tests: source changes pending CI; no browser/device test claimed.
 - Cost: ₹0.
+
+
+## Public rewards presentation polish — 2026-12-26
+
+- [x] Removed internal roadmap/status language from the public Rewards section, including development, qualification, offer and backend rollout labels.
+- [x] Rewrote Rewards as a premium product-feature showcase: wallet, earning opportunities, subscription-related redemption and transparent reward history.
+- [x] Removed engineering caveats and internal implementation details from public-facing copy.
+- [x] Preserved the existing animated coin/wallet artwork, rounded cards, responsive layout and reduced-motion support.
+- [x] Updated the stylesheet cache-busting version so browsers request the refreshed design.
+- [ ] Run static HTML/CSS checks and GitHub Pages validation after push.
+- [ ] Confirm the published page renders correctly on desktop and mobile.
+- Scope: SPLITORA website only; Android and SIGHTLOOM untouched.
+- Tools: GitHub repository source inspection and branch commits; existing HTML/CSS only.
+- Cost: ₹0.
