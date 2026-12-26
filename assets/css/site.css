@@ -232,12 +232,8 @@
 @media(max-width:600px){.rewards{padding:78px 0 58px}.rewards-showcase{height:310px}.coin-large{right:9%;top:28px;width:94px;height:94px}.wallet-card{padding:21px;border-radius:24px}.wallet-total strong{font-size:42px}.reward-ways{margin-top:48px}.reward-heading{display:block}.reward-cards{gap:12px}.reward-card{min-height:220px;padding:18px;border-radius:22px}.redeem-strip{grid-template-columns:1fr;padding:26px 22px;border-radius:25px}.redeem-art{height:145px}.redeem-label{right:4%}.rewards-footnote{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.coin-orbit,.reward-coin,.wallet-card,.reward-spark,.redeem-ring,.redeem-token{animation:none!important}.reward-card{transition:none}.reward-card:hover{transform:none}}
 
-/* Rewards feature status: make roadmap state explicit rather than implying a live programme. */
-.feature-status{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid #c9d7cc;border-radius:999px;background:#ffffffa8;color:#526c60;font:9px var(--mono);letter-spacing:.09em}
-.status-dot{width:7px;height:7px;border-radius:50%;background:#c28c3d;box-shadow:0 0 0 4px #c28c3d20}
-.reward-heading{gap:20px}
-.reward-status-copy{max-width:260px;margin:0;color:#65746e;font-size:12px;line-height:1.7}
-.reward-card{display:flex;flex-direction:column;align-items:flex-start}
-.reward-card p{margin-bottom:17px}
-.mini-status{display:inline-flex;margin-top:auto;padding:6px 9px;border:1px solid #d8ded4;border-radius:999px;background:#f4f5ed;color:#66766c;font:8px var(--mono);letter-spacing:.04em}
-@media(max-width:600px){.reward-heading{display:block}.reward-status-copy{margin-top:13px}.feature-status{font-size:8px}}
+
+/* Rewards cards: polished, consistent card rhythm without internal roadmap labels. */
+.reward-card{display:flex;flex-direction:column;align-items:flex-start;min-height:245px}
+.reward-card p{margin-top:0}
+@media(max-width:600px){.reward-card{min-height:220px}}
