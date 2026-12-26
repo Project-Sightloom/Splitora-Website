@@ -8,7 +8,7 @@ Professional, editorial visual quality inspired by the quality bar of the offici
 
 ## Pages
 
-- Home presents SPLITORA app capabilities. Rewards are shown as an in-app feature preview clearly marked IN DEVELOPMENT, not as a live website wallet or active rewards programme. Automated earning qualification, active offers and backend rollout are not complete.
+- Home presents SPLITORA app capabilities, including its coin rewards experience: a rewards wallet, eligible earning activities, coin offers and subscription-related benefits.
 
 - Home: /
 - Privacy policy: /privacy/ (draft; requires operator and legal review)
