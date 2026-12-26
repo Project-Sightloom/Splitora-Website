@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - feature/premium-website-foundation
+      - feature/animated-homepage
   workflow_dispatch:
 
 permissions:
