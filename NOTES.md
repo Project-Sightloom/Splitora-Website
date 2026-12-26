@@ -330,3 +330,19 @@
 - [ ] Review preview on phone and desktop; confirm deployed result before merge/publish.
 - Tools: GitHub repository read/write; existing HTML/CSS only.
 - Cost: ₹0.
+
+
+## App feature showcase correction — 2026-12-26
+
+- [x] Re-read SPLITORA Android README, PRODUCT_REQUIREMENTS and NOTES before revising public feature claims.
+- [x] Reframed website Rewards content as an app feature preview, not a working website wallet or live rewards programme.
+- [x] Clearly marked Rewards as IN DEVELOPMENT; wallet UI/source exists, but automated reward qualification, seeded offers, referral attribution and hosted backend deployment/testing remain incomplete.
+- [x] Removed unsupported claims about welcome rewards, completed-bill rewards, profile milestones and rewarded-ad earning being available now.
+- [x] Explained the intended in-app wallet, earning-rule transparency, coin-to-subscription redemption and wallet history without claiming activation.
+- [x] Added explicit status labels for wallet UI, qualification, offers and backend rollout; preserved animated coin artwork and responsive rounded cards.
+- [ ] Run repository Pages workflow validation and deployment after merge.
+- [ ] Verify live HTML and CSS delivery at the public Pages URL; user visual confirmation remains required.
+- Scope: SPLITORA website only. Android and SIGHTLOOM source are read-only references and unchanged.
+- Tool choices: GitHub source inspection and branch-based HTML/CSS edits; no new dependencies or external services.
+- Tests: source changes pending CI; no browser/device test claimed.
+- Cost: ₹0.
