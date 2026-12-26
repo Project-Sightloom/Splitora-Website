@@ -8,6 +8,8 @@ Professional, editorial visual quality inspired by the quality bar of the offici
 
 ## Pages
 
+- Home includes a public-facing SPLITORA Rewards overview: eligible coin-earning activities and using coins towards subscription time. Rewards are subject to in-app availability; coins are non-cash promotional points.
+
 - Home: /
 - Privacy policy: /privacy/ (draft; requires operator and legal review)
 - Terms: /terms/ (draft; requires legal review)
@@ -19,7 +21,7 @@ Professional, editorial visual quality inspired by the quality bar of the offici
 ## GitHub Pages preview
 
 Repository: Project-Sightloom/Splitora-Website.
-Development branch: feature/premium-website-foundation.
+Development branch: feature/website-rewards-coins (rewards section); prior website foundation and legal hardening are already merged to main.
 Expected project-site URL: https://project-sightloom.github.io/Splitora-Website/. A GitHub Actions workflow is included at `.github/workflows/pages.yml` and validates/deploys commits pushed to `main` or `feature/premium-website-foundation`. In repository Settings -> Pages, set Build and deployment Source to **GitHub Actions**. The repository owner must enable this once. The initial website foundation was merged to `main` through PR #1 on 25 December 2026. The follow-up legal, account-deletion, accessibility and CI fixes described in `NOTES.md` are later commits on this branch and need a follow-up PR before they reach `main`.
 
 ## Account deletion

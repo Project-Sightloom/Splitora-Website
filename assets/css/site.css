@@ -195,3 +195,39 @@
 @media(max-width:390px){
   .art .receipt{border-radius:25px !important;clip-path:inset(0 round 25px)}
 }
+
+
+/* SPLITORA rewards: animated coin-led feature section. */
+.rewards{position:relative;overflow:hidden;padding:112px 0 82px;background:linear-gradient(145deg,#f6f1e7 0%,#e8eee7 55%,#f2e8da 100%)}
+.rewards-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:9%;align-items:center}
+.rewards-story h2{font-size:clamp(50px,5.5vw,72px);margin:20px 0}
+.rewards-story h2 em,.reward-heading h3 em,.redeem-strip h3 em{color:var(--deep)}
+.rewards-lede{max-width:480px;color:#59686a;font-size:15px;line-height:1.85}
+.rewards-note{display:flex;gap:12px;align-items:flex-start;max-width:430px;margin-top:28px;padding:14px 17px;border:1px solid #cbd8cd;border-radius:18px;background:#ffffff80;color:#52645e}
+.rewards-note>span{color:#b58b43;font-size:19px}.rewards-note p{margin:0;font-size:11px;line-height:1.7}
+.rewards-showcase{height:390px;position:relative;display:grid;place-items:center;isolation:isolate}
+.coin-orbit{position:absolute;border:1px solid #71988a55;border-radius:50%;transform:rotate(-22deg)}
+.orbit-one{width:340px;height:210px;animation:reward-orbit 13s linear infinite}.orbit-two{width:280px;height:310px;transform:rotate(52deg);border-color:#c39b5b55;animation:reward-orbit 17s linear infinite reverse}
+.reward-coin{position:absolute;display:grid;place-items:center;border-radius:50%;font-family:Georgia,serif;font-weight:bold;color:#6c4c1b;background:radial-gradient(circle at 32% 25%,#fff2bd 0,#e8c778 35%,#c3913e 72%,#9e6c2d 100%);border:5px solid #f7e3a8;box-shadow:0 13px 28px #73532d35,inset 0 0 0 2px #b98538,inset 0 0 0 6px #f5d995}
+.coin-large{width:116px;height:116px;top:38px;right:13%;font-size:45px;z-index:2;animation:coin-drift 5.5s ease-in-out infinite}
+.coin-small{width:46px;height:46px;border-width:3px;font-size:18px;z-index:3}.coin-a{left:13%;top:85px;animation:coin-drift 4.5s ease-in-out infinite reverse}.coin-b{right:12%;bottom:72px;animation:coin-drift 6s ease-in-out infinite}
+.wallet-card{position:relative;z-index:4;width:min(390px,88%);padding:24px 26px;border:1px solid #ffffffa8;border-radius:28px;background:linear-gradient(145deg,#1c3543,#101c2b 78%);color:#f7f3e9;box-shadow:0 28px 60px #203a3540,inset 0 1px 0 #ffffff24;transform:rotate(-3deg);animation:wallet-float 7s ease-in-out infinite}
+.wallet-top,.wallet-bottom{display:flex;align-items:center;justify-content:space-between}.wallet-top{font:9px var(--mono);letter-spacing:.13em;color:#b9d8cc}.wallet-status{display:flex;align-items:center;gap:6px;color:#c5d5c9}.wallet-status i{width:6px;height:6px;border-radius:50%;background:#a8d3a9;box-shadow:0 0 12px #a8d3a9}
+.wallet-total{display:flex;align-items:baseline;gap:12px;padding:24px 0 20px}.wallet-total strong{font:500 49px var(--display);letter-spacing:.12em;color:#f1d18b}.wallet-total span{font:9px var(--mono);letter-spacing:.15em;color:#a8c2ba}.wallet-bottom{border-top:1px solid #ffffff26;padding-top:15px;font-size:11px;color:#c3d0ca}.wallet-bottom b{font-size:20px;color:#e8c778}
+.reward-spark{position:absolute;color:#c39b5b;font-size:25px;z-index:2}.spark-a{left:17%;bottom:75px;animation:spark-pulse 3s ease-in-out infinite}.spark-b{right:8%;top:60px;animation:spark-pulse 4s ease-in-out infinite reverse}
+.reward-ways{margin-top:76px}.reward-heading{display:flex;align-items:end;justify-content:space-between;margin-bottom:26px}.reward-heading h3,.redeem-strip h3{font:400 clamp(34px,4vw,48px)/1.05 var(--serif);letter-spacing:-.045em;margin:12px 0 0}.reward-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.reward-card{position:relative;min-height:245px;padding:23px 21px;border:1px solid #d6d5c9;border-radius:26px;background:#fffdf8c9;box-shadow:0 8px 24px #253e3210;transition:transform .4s cubic-bezier(.2,.75,.25,1),box-shadow .4s,border-color .4s;overflow:hidden}
+.reward-card::after{content:"";position:absolute;width:120px;height:120px;right:-65px;top:-65px;border-radius:50%;background:radial-gradient(circle,#e9d19a88,transparent 70%);transition:transform .5s}
+.reward-card:hover,.reward-card:focus-within{transform:translateY(-7px);box-shadow:0 18px 34px #253e3220;border-color:#b6c9ba}.reward-card:hover::after{transform:scale(1.8)}
+.reward-icon{display:grid;place-items:center;width:43px;height:43px;margin-bottom:23px;border-radius:15px;background:#e1ebe1;color:#35695d;font-size:23px}
+.reward-card small,.redeem-strip>div>small{font:9px var(--mono);letter-spacing:.12em;color:#71817a}.reward-card h4{font:600 18px var(--display);margin:13px 0 8px;letter-spacing:-.03em}.reward-card p{font-size:12px;line-height:1.75;color:#68757a;margin:0}
+.redeem-strip{display:grid;grid-template-columns:1fr .8fr;align-items:center;gap:30px;margin-top:42px;padding:34px 42px;border-radius:30px;background:linear-gradient(120deg,#d5e5db,#e8e2d1);border:1px solid #c7d5c9;overflow:hidden}
+.redeem-strip h3{margin:12px 0}.redeem-strip>div:first-child>p{max-width:480px;color:#586b66;font-size:12px;line-height:1.8}.redeem-art{height:180px;position:relative;display:grid;place-items:center}.redeem-ring{position:absolute;width:170px;height:125px;border:1px solid #8ba99a;border-radius:50%;transform:rotate(-30deg);animation:reward-orbit 12s linear infinite}.redeem-token{width:82px;height:82px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff1bd,#dfb75f 55%,#a87632);border:5px solid #f8e3a5;box-shadow:0 12px 25px #785b3240,inset 0 0 0 2px #b98538;color:#74501e;font:700 34px Georgia;animation:coin-drift 5s ease-in-out infinite}.redeem-label{position:absolute;right:0;bottom:0;display:grid;gap:3px;padding:10px 14px;border-radius:13px;background:#fffdf0;color:#315e54;box-shadow:0 8px 20px #445c4b20}.redeem-label b{font:10px var(--mono);letter-spacing:.1em}.redeem-label span{font:8px var(--mono);color:#7a8981}
+.rewards-footnote{margin:20px auto 0;color:#78817c;font-size:10px;line-height:1.7}
+@keyframes coin-drift{0%,100%{transform:translateY(0) rotate(-7deg)}50%{transform:translateY(-12px) rotate(7deg)}}
+@keyframes wallet-float{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(-1deg) translateY(-9px)}}
+@keyframes reward-orbit{to{rotate:360deg}}
+@keyframes spark-pulse{0%,100%{opacity:.45;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
+@media(max-width:900px){.rewards-layout{grid-template-columns:1fr;gap:18px}.rewards-showcase{height:340px}.reward-cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.rewards{padding:78px 0 58px}.rewards-showcase{height:310px}.coin-large{right:9%;top:28px;width:94px;height:94px}.wallet-card{padding:21px;border-radius:24px}.wallet-total strong{font-size:42px}.reward-ways{margin-top:48px}.reward-heading{display:block}.reward-cards{gap:12px}.reward-card{min-height:220px;padding:18px;border-radius:22px}.redeem-strip{grid-template-columns:1fr;padding:26px 22px;border-radius:25px}.redeem-art{height:145px}.redeem-label{right:4%}.rewards-footnote{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.coin-orbit,.reward-coin,.wallet-card,.reward-spark,.redeem-ring,.redeem-token{animation:none!important}.reward-card{transition:none}.reward-card:hover{transform:none}}
