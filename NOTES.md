@@ -107,3 +107,99 @@
 - [ ] Deploy job failed with GitHub API 404: GitHub Pages is not enabled for this repository yet. Exact runner error instructs enabling Pages at repository Settings -> Pages.
 - [ ] After enabling Pages, rerun the workflow from Actions or push a follow-up commit; confirm deploy job success and open the published URL.
 - [x] Workflow failure root cause identified from deployment job logs; no code defect found in the build/artifact job.
+
+
+## Priority 12 follow-up — account deletion and privacy — 2026-12-25
+
+- [x] Replaced the generic privacy draft with a source-informed inventory of local ledger/receipt data, optional Supabase group sync, account/authentication, opt-in analytics, support reports, notifications, Google Play purchase metadata, and known providers.
+- [x] Removed the external Google Fonts import. The website now uses local system font stacks and makes no font-provider request.
+- [x] Added the previously supplied contact email R.Navyrix@gmail.com as the SPLITORA support/privacy contact, following the user's instruction to use the contact details already on record.
+- [x] Rewrote Support and Terms pages to explain actual product behavior, including no money movement, local receipt OCR and optional group sync.
+- [x] Replaced the informational deletion page with an external self-service flow: existing-account magic-link verification, explicit confirmation, and authenticated request to the deployed deletion Edge Function. No account is created by the flow.
+- [x] Web deletion tokens are held in page memory only; the page does not write auth tokens to localStorage, sessionStorage, cookies or analytics. The URL fragment is cleared after callback parsing.
+- [x] Android Account screen now includes a visible Request account deletion action that opens the external deletion page.
+- [x] Added backend migration source 20261225213429_account_deletion_requests.sql and applied it to the linked SPLITORA Supabase project.
+- [x] Deployed request-account-deletion Edge Function with JWT verification enabled.
+- [x] Added SQL regression test source for RLS, grants, service-role-only completion, Auth deletion trigger, anonymization and operator-account protection.
+- [ ] Supabase Auth redirect allowlist must include https://project-sightloom.github.io/Splitora-Website/delete-account/ before web magic-link sign-in can be tested end-to-end.
+- [ ] GitHub Pages must be enabled by a repository admin (Settings -> Pages -> Source: GitHub Actions); previous deployment failed with GitHub API 404 because Pages is not enabled.
+- [ ] No consumer/test account exists in the linked backend. The two current Auth accounts are protected owner/admin accounts and the deletion RPC intentionally refuses to delete them. A real consumer deletion test is therefore UNVERIFIED; do not delete either owner account to test.
+- [ ] Legal operator's full legal name, postal address, home jurisdiction and dispute venue are not present in project records. Privacy and Terms remain pre-release drafts until these are supplied and reviewed by qualified counsel.
+- [ ] Cross-device invitations remain blocked: Android invites are Room-local; the server sync RPCs authorize only the group owner; the draft role/attribution matrix is not approved. Do not publish a fake online invitation or loosen sync authorization without a complete server-authoritative membership design.
+- [ ] Verified Android App Links remain blocked because this GitHub Pages project URL is a path on project-sightloom.github.io; Digital Asset Links must be served at the host root, which belongs to the separate SIGHTLOOM site. Do not modify SIGHTLOOM to make SPLITORA verification pass.
+
+### Tool and test log
+
+- Supabase project inspected: SPLITORA, EU West, Free plan, ACTIVE_HEALTHY; 27 earlier migrations were applied before this work; 2 current Auth users are protected owners; no consumer sync groups existed at inspection.
+- Applied database migration name account_deletion_requests; Supabase generated migration version 20261225213429. The migration creates a private RLS-forced audit table, self-service begin RPC, service-role-only completion RPC and an Auth BEFORE DELETE completion trigger. No email/IP/token/receipt/OCR content is stored in the audit table.
+- Edge Function request-account-deletion deployed successfully, status ACTIVE, version 1, verify_jwt=true. No secret key was committed to either repository.
+- SQL security regression assertions executed against the hosted project. The final owner-account rejection assertion returned PASS; the full assertion result set still needs a consolidated test report. No account was deleted.
+- Android Gradle build, unit/instrumentation tests, lint and device test NOT RUN, preserving the project's deferred final verification gate.
+- Website browser test, email delivery, redirect allowlist, live deletion request, consumer account deletion, App Links device verification and legal review NOT RUN.
+- No changes to SIGHTLOOM repository/domain, no merge into Android main, no public PR and no paid service introduced.
+
+
+## Account deletion hardening — 2026-12-25
+
+- [x] Account deletion page now requires a one-time Supabase magic-link callback of type magiclink before showing the confirmation control.
+- [x] The page uses direct HTTPS Auth/Functions requests, keeps the access token in page memory only, clears the URL fragment, and sets no-referrer plus a restrictive Content-Security-Policy.
+- [x] Removed Google Fonts network import; local system fonts are used.
+- [x] In-app Account screen now links to the external deletion page.
+- [x] Hosted SQL security regression checks: 14 passed, 0 failed, including private RLS, grants, operator account protection and automatic recovery schedule.
+- [x] Hosted pg_cron job recovers deletion requests left pending for more than 30 minutes.
+- [x] Edge Function request-account-deletion is deployed ACTIVE version 2 with verify_jwt=true.
+- [ ] Add the exact deletion page URL to Supabase Auth redirect allowlist before magic-link testing.
+- [ ] Test email delivery and the full flow with a disposable non-admin account; current two Auth users are protected owners and were not deleted.
+- [ ] GitHub Pages publishing source still needs to be set to GitHub Actions by a repository admin. Build artifact can be produced, but deployment fails until Pages is enabled.
+- [ ] Terms/privacy still need the operator's full legal name, postal address, home jurisdiction and qualified review. The known email contact is now included.
+- [ ] Cross-device invitations remain device-local until a membership/record-authorship permission model is approved and all sync RPCs are upgraded together.
+- [ ] Verified App Links cannot use this project-site path because assetlinks.json must be at the host root; SIGHTLOOM root remains untouched.
+
+
+## Repository merge check and Pages workflow repair — 2026-12-25
+
+- [x] User reported merging the website changes; inspected GitHub branch refs and compared `main` against `feature/premium-website-foundation` instead of assuming the merge completed.
+- [x] Current branch comparison: feature branch is 16 commits ahead and 1 commit behind `main`; `main` still has the older informational-only account deletion page and external Google Fonts import. The full implementation has NOT reached `main` as of this check.
+- [x] Fixed a real CI bug: the local-link checker treated project-site root paths `/Splitora-Website/...` as host-root paths in the runner. It now maps the project-site prefix to repository files.
+- [x] Updated Pages workflow to run on both `main` and `feature/premium-website-foundation` pushes plus manual dispatch.
+- [x] GitHub Actions build job for commit d543c22bdcbcc8aea8c961edbb5fb361206cecc9: PASS (required files, JavaScript syntax, local HTML links/anchors, sitemap XML, assetlinks JSON, site artifact build and upload).
+- [ ] GitHub Actions deploy job remains FAILED because GitHub Pages is not enabled/configured for this repository; deployment must be re-run after a repository admin sets Settings -> Pages -> Source to GitHub Actions.
+- [ ] Feature branch is not merged into main; do not overwrite main or claim the site is live.
+- [ ] Website deployment and external deletion flow remain unverified until Pages and Supabase Auth redirect configuration are set.
+
+
+## Post-merge follow-up PR — 2026-12-25
+
+- [x] Confirmed the initial website foundation PR #1 was merged into main at 21:34 UTC on 25 December 2026.
+- [x] Confirmed later account-deletion/privacy/accessibility changes were committed after that merge and had not yet reached main. Opened follow-up PR #2: https://github.com/Project-Sightloom/Splitora-Website/pull/2. PR is OPEN and intentionally NOT merged.
+- [x] Fixed project-site-root URL handling in CI link checker; workflow now triggers on pushes to main and feature/premium-website-foundation.
+- [x] Added explicit accessible labels to all six mobile navigation controls; navigation JavaScript now updates aria-label/aria-expanded, closes after link activation and returns focus on Escape.
+- [x] Latest full build validation run (commit a3f3ed444c7f4ee50aeb9765f308abd1d0620767): build job PASS, including HTML/local-link/anchor checks, JS syntax, sitemap parsing, assetlinks JSON parsing, artifact assembly/upload. Deploy job remains blocked because GitHub Pages is not enabled.
+- [x] Added README clarification that PR #1 is merged and follow-up changes remain in PR #2.
+- [ ] Merge PR #2 only after reviewing its diff; no automatic merge was performed.
+- [ ] Enable GitHub Pages in repository Settings -> Pages -> Source -> GitHub Actions. Current GitHub Actions build artifact exists, but the live site is not deployed.
+
+
+### Latest check — 2026-12-25
+
+- [x] Follow-up PR #2 is open against main: https://github.com/Project-Sightloom/Splitora-Website/pull/2. No merge was performed.
+- [x] Latest Pages workflow for commit c7299d7b661ae1c710e896176d4c8a66d2e6f0f8: build job PASS; deploy job FAILED because Pages is still disabled. This is a repository setting blocker, not a build or link-check failure.
+- [x] Account-deletion hosted SQL security suite updated and re-run on the linked backend: 15 passed, 0 failed after the operator/audit foreign-key guard migration.
+- [x] The in-app deletion entry point exists only on Android branch feature/priority12-account-deletion; it is not in Android main and has not been built or device-tested.
+- [ ] Android account-deletion branch is 15 commits ahead and 5 commits behind feature/supabase-android-client; it needs a safe sync/review before integration. Do not merge to Android main.
+
+
+### Privacy and deletion-page legal hardening — 2026-12-25
+
+- [x] Added an explicit UK/EEA lawful-basis review section. It lists only proposed starting points and clearly requires operator/privacy-adviser approval before launch; no final legal basis is asserted.
+- [x] Added international-transfer review requirement: verify actual Supabase/Google processing locations, processor roles, DPAs and transfer safeguards. EU West database region is not presented as proof that every provider operation stays in-region.
+- [x] Added deletion-request handling expectations: proportionate identity checks, one-month UK response target subject to lawful extensions/exemptions, processor/recipient notification review and documented backup retention/put-beyond-use schedule.
+- [x] Added a support fallback for users who cannot access their account email; explicitly warns users not to email credentials, magic links, tokens or identity documents unsolicited.
+- [ ] Legal pages remain pre-release drafts until the operator's full legal name, postal address, jurisdiction, processor/transfer details, retention schedule and qualified legal review are completed.
+
+
+### Comprehensive legal launch checklist — 2026-12-25
+
+- [x] Added LEGAL_LAUNCH_CHECKLIST.md covering operator identity, data inventory, purposes/lawful bases, providers/transfers, retention, deletion, India/UK/EU/US market review, Google Play, App Links, terms and public invitations.
+- [x] Linked the checklist from README.
+- [ ] All open legal and operational checklist items remain release blockers; no claim of full privacy-law compliance is made.

@@ -1,7 +1,57 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101c2b"><title>Account deletion — SPLITORA</title><meta name="description" content="Information about requesting deletion of your SPLITORA account and associated data."><link rel="icon" href="../assets/splitora-mark.svg"><link rel="stylesheet" href="../assets/css/site.css"><script defer src="../assets/js/site.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header><div class="wrap nav"><a class="brand" href="../"><img src="../assets/splitora-mark.svg" alt="">SPLITORA</a><button class="menu" aria-expanded="false" aria-controls="navlinks">☰</button><nav id="navlinks"><a href="../#how">How it works</a><a href="../#features">Features</a><a href="../support/">Support</a><a class="navbutton" href="../delete-account/">Delete account ↗</a></nav></div></header><main id="main"><section class="pagehero"><div class="wrap"><p class="eyebrow">— ACCOUNT DELETION</p><h1>Account deletion</h1><p>Information about requesting deletion of your SPLITORA account and associated data.</p></div></section><section class="content"><div class="wrap content-inner">
-<div class="notice"><b>Deletion service is not yet operational.</b> The backend source includes account suspension and session fencing, but the inspected documentation does not confirm a complete remote account deletion and data-purge workflow. This page does not submit or complete a deletion request. Do not enable public account creation until the deletion process is working.</div>
-<h2>Before deleting your account</h2><p>Export any local expense records you need. Clearing app data or uninstalling the app may permanently remove local-only groups, expenses and receipt files. If you have synced groups, understand that account deletion may affect access to shared data on other devices.</p>
-<h2>What account deletion is intended to cover</h2><ul><li>Your SPLITORA account and authentication profile.</li><li>Personal account metadata and associated online sync data, subject to other group members' rights and applicable retention requirements.</li><li>Account-linked sessions, tokens and access permissions.</li><li>Personal information held by service providers on SPLITORA's behalf where deletion is required.</li></ul>
-<h2>Local data on your devices</h2><p>A server-side account deletion request cannot necessarily remove local-only data from every device. Export records you need, then remove local app data separately from each device.</p>
-<h2>Legal and security retention</h2><p>Some limited information may need to be retained for legal obligations, security, fraud prevention or disputes. Any retained information must have a defined purpose, restricted access and expiry. Actual retention periods and backup deletion schedules must be published before the request flow launches.</p>
-<h2>How to submit a request</h2><p>The external request channel has not been configured. Do not send sensitive account information to an unverified address. The operator must add a monitored privacy contact and verified request flow here before public release.</p><p>Once operational, the process must let you identify and verify the account, submit a request without reinstalling the app, and receive confirmation when processing is complete or when a lawful exception applies.</p><p>See the <a href="../privacy/">Privacy Policy</a> or visit <a href="../support/">Support</a>.</p></div></section></main><footer><div class="wrap foot-top"><a class="brand footbrand" href="../"><img src="../assets/splitora-mark.svg" alt="">SPLITORA</a><p>Every expense. Shared fairly.</p><nav><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a><a href="../support/">Support</a><a href="../delete-account/">Delete account</a></nav></div><div class="wrap foot-bottom"><span>© <span data-year>2026</span> SPLITORA</span><span>Thoughtful tools for sharing fairly.</span></div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101c2b">
+  <title>Delete your account — SPLITORA</title><meta name="description" content="Securely request deletion of your SPLITORA account and associated server-side data.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://bycqdnhazwqjrxebarxc.supabase.co; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <link rel="icon" href="../assets/splitora-mark.svg"><link rel="stylesheet" href="../assets/css/site.css"><script defer src="../assets/js/site.js"></script><script defer src="../assets/js/account-deletion.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav"><a class="brand" href="../"><img src="../assets/splitora-mark.svg" alt="">SPLITORA</a><button class="menu" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navlinks">☰</button><nav id="navlinks"><a href="../#how">How it works</a><a href="../#features">Features</a><a href="../support/">Support</a><a class="navbutton" href="../delete-account/">Delete account ↗</a></nav></div></header>
+<main id="main">
+<section class="pagehero"><div class="wrap"><p class="eyebrow">— ACCOUNT DELETION</p><h1>Your account.<br><em>Your decision.</em></h1><p>Request deletion securely without reinstalling the SPLITORA app.</p></div></section>
+<section class="content"><div class="wrap content-inner">
+  <div class="notice"><b>Read before continuing.</b> This process deletes the verified SPLITORA Auth account and its associated server-side personal data. It cannot remove local-only groups, expenses or receipt files stored on your phone. Those must be removed separately from the device.</div>
+  <h2>Step 1 — Verify your account</h2>
+  <p>Enter the email address linked to your existing SPLITORA account. We will send a one-time sign-in link. This page does not create a new account, and it does not ask for your password.</p>
+  <div class="deletion-panel">
+    <form id="deletion-link-form">
+      <label for="deletion-email">Account email address</label>
+      <input id="deletion-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required placeholder="you@example.com">
+      <div class="deletion-actions"><button id="send-deletion-link" class="button" type="submit">Email me a secure sign-in link</button></div>
+    </form>
+    <div id="deletion-confirm-panel" hidden>
+      <p id="deletion-account-label"></p>
+      <h2>Step 2 — Confirm permanent deletion</h2>
+      <p>After confirmation, SPLITORA will mark the account for deletion, revoke its active app sessions and delete the authentication account. The server records only a minimal, non-content completion reference.</p>
+      <p><b>This action cannot be undone.</b> Export any records you need first. Local-only data on your phone is not removed by this server request.</p>
+      <button id="confirm-account-deletion" class="button" type="button">Permanently delete my account</button>
+    </div>
+    <p id="deletion-status" class="deletion-status" role="status" aria-live="polite">Your email is used only to verify the existing account for this request. The access token is held in page memory only and is not saved in browser storage.</p>
+  </div>
+  <h2>What is deleted?</h2>
+  <ul>
+    <li>Your SPLITORA authentication account and sign-in identities.</li>
+    <li>Account-linked cloud sync records and group data owned by that account.</li>
+    <li>Account preferences, notifications, support reports, purchase-linked account metadata and entitlement records, subject to mandatory legal retention.</li>
+    <li>Active sessions and refresh-token access associated with the account.</li>
+  </ul>
+  <h2>What is not automatically deleted?</h2>
+  <ul>
+    <li>Local-only groups, expenses, repayment records and receipt files stored on your Android device. Clear the app's storage or uninstall the app after exporting anything you need.</li>
+    <li>Records held independently by Google Play or other providers under their own legal and retention obligations.</li>
+    <li>Minimal non-identifying deletion audit metadata retained to record that the request was completed.</li>
+  </ul>
+  <h2>If you cannot access your sign-in email</h2>
+  <p>If you no longer control the email address on your SPLITORA account, contact <a href="mailto:R.Navyrix@gmail.com?subject=SPLITORA%20Account%20Recovery%20and%20Deletion">R.Navyrix@gmail.com</a>. We will explain a proportionate identity-verification process before acting. Do not send passwords, one-time codes, magic links, access tokens or identity documents unless support specifically requests information through an agreed secure method.</p>
+  <h2>Operator accounts</h2>
+  <p>Accounts with protected owner or administrator permissions cannot be deleted through the ordinary self-service flow while those permissions remain active. This prevents the project from losing its protected operator identity. Contact <a href="mailto:R.Navyrix@gmail.com?subject=SPLITORA%20Operator%20Account%20Deletion">R.Navyrix@gmail.com</a> to arrange an audited ownership transfer before deletion.</p>
+  <h2>Need help?</h2>
+  <p>Email <a href="mailto:R.Navyrix@gmail.com?subject=SPLITORA%20Account%20Deletion%20Help">R.Navyrix@gmail.com</a>. Never send your password, sign-in link, one-time code or access token to support.</p>
+  <p>Read the <a href="../privacy/">Privacy Policy</a> for more information about data handling and retention.</p>
+</div></section>
+</main>
+<footer><div class="wrap foot-top"><a class="brand footbrand" href="../"><img src="../assets/splitora-mark.svg" alt="">SPLITORA</a><p>Every expense. Shared fairly.</p><nav><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a><a href="../support/">Support</a><a href="../delete-account/">Delete account</a></nav></div><div class="wrap foot-bottom"><span>© <span data-year>2026</span> SPLITORA</span><span>Thoughtful tools for sharing fairly.</span></div></footer>
+</body></html>

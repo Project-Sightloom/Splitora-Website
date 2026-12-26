@@ -3,6 +3,7 @@ name: Publish SPLITORA website
 on:
   push:
     branches:
+      - main
       - feature/premium-website-foundation
   workflow_dispatch:
 
@@ -34,6 +35,91 @@ jobs:
           if not isinstance(assetlinks, list):
               raise SystemExit("assetlinks.json must contain a JSON array")
           print("Required site files and assetlinks JSON: OK")
+          PY
+
+      - name: Check JavaScript syntax
+        run: |
+          node --check assets/js/site.js
+          node --check assets/js/account-deletion.js
+
+      - name: Check HTML, local links, sitemap and metadata files
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import urlsplit, unquote
+          import json
+          import re
+          import xml.etree.ElementTree as ET
+
+          class Page(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.links = []
+                  self.ids = set()
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  for key in ("href", "src"):
+                      if attrs.get(key):
+                          self.links.append(attrs[key])
+                  if attrs.get("id"):
+                      self.ids.add(attrs["id"])
+                  if tag == "a" and attrs.get("name"):
+                      self.ids.add(attrs["name"])
+
+          pages = [Path("index.html"), Path("404.html")]
+          pages += sorted(Path(p).joinpath("index.html") for p in
+                          ("privacy", "terms", "support", "delete-account", "invitations"))
+          parsed = {}
+          for page in pages:
+              parser = Page()
+              parser.feed(page.read_text(encoding="utf-8"))
+              parser.close()
+              parsed[page.as_posix()] = parser
+
+          errors = []
+          for page in pages:
+              for link in parsed[page.as_posix()].links:
+                  parts = urlsplit(link)
+                  if not parts.scheme and not parts.netloc:
+                      raw_path = unquote(parts.path)
+                      # GitHub Pages project sites have a repository-name base path.
+                      # Resolve both root-relative project URLs and ordinary page-relative URLs.
+                      if raw_path.startswith("/Splitora-Website/"):
+                          raw_path = raw_path[len("/Splitora-Website/"):]
+                          target = Path(raw_path)
+                      elif raw_path.startswith("/"):
+                          target = Path(raw_path.lstrip("/"))
+                      else:
+                          target = (page.parent / raw_path) if raw_path else page
+                      target = target.resolve()
+                      if target.is_dir():
+                          target = target / "index.html"
+                      if not target.exists():
+                          errors.append(f"{page}: missing local target {link}")
+                          continue
+                      if parts.fragment and target.suffix.lower() in (".html", ".htm"):
+                          key = target.relative_to(Path.cwd()).as_posix()
+                          target_parser = parsed.get(key)
+                          if target_parser is None:
+                              target_parser = Page()
+                              target_parser.feed(target.read_text(encoding="utf-8"))
+                          if unquote(parts.fragment) not in target_parser.ids:
+                              errors.append(f"{page}: missing anchor {link}")
+
+          assetlinks = json.loads(Path(".well-known/assetlinks.json").read_text(encoding="utf-8"))
+          if not isinstance(assetlinks, list):
+              errors.append("assetlinks.json must be a JSON array")
+          ET.parse("sitemap.xml")
+          for required in ("robots.txt", "assets/css/site.css", "assets/js/site.js",
+                           "assets/js/account-deletion.js", "assets/splitora-mark.svg"):
+              if not Path(required).is_file():
+                  errors.append(f"missing required asset {required}")
+
+          if errors:
+              raise SystemExit("\\n".join(errors))
+          print(f"Validated {len(pages)} HTML pages, local links, anchors, sitemap XML and assetlinks JSON.")
           PY
 
       - name: Assemble public website
