@@ -265,3 +265,16 @@
 - [ ] Real-device visual testing remains UNVERIFIED.
 - Tools: GitHub branch/PR, existing CSS only; no dependency, tracking or paid service.
 - Cost: ₹0.
+
+
+## Rounded animated cards published to main — 2026-12-26
+
+- [x] User explicitly requested rounded animated cards and publication.
+- [x] PR #4 merged to website main (squash); merge commit 101265701c1cf7c7fd0772493c224e4430488ffd.
+- [x] Rounded 28–32px desktop / 25px mobile feature cards, layered gradient highlights, soft shadows, animated accent, hover/focus lift and content movement.
+- [x] Reduced-motion support retained.
+- [x] Static validation steps in PR #4 workflow passed: required files, JS syntax, HTML/local links/anchors, sitemap/metadata, site assembly. Artifact upload was still running at merge time.
+- [ ] Main-branch GitHub Pages deployment and live browser rendering must be confirmed after merge.
+- [ ] Real mobile device visual test remains UNVERIFIED.
+- Scope: website only; no Android or SIGHTLOOM changes.
+- Cost: ₹0.
