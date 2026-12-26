@@ -292,3 +292,16 @@
 - Scope: SPLITORA website homepage only; Android and SIGHTLOOM untouched.
 - Tool choices: existing CSS + GitHub branch/PR workflow.
 - Cost: ₹0.
+
+
+## Hero receipt card merged — 2026-12-26
+
+- [x] User approved polishing the main hero receipt card.
+- [x] PR #5 merged into website main (squash); merge commit 247c3f8a01341633ba78da5292fb1a979d9d517b.
+- [x] Main receipt now has rounded corners, layered shadows, subtle glossy gradient and floating animation.
+- [x] Settlement chip rounded and animated; receipt rows have restrained hover feedback.
+- [x] Mobile sizing and narrow-screen spacing adjusted; reduced-motion override included.
+- [x] PR build validation passed: required files, JS syntax, HTML/local links/anchors, sitemap, metadata and artifact assembly/upload all PASS.
+- [ ] Feature-branch deploy job failed; verify the post-merge main deployment separately.
+- [ ] Real-device browser rendering remains UNVERIFIED.
+- Scope: website only; no Android or SIGHTLOOM changes. Cost ₹0.
