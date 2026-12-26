@@ -24,3 +24,81 @@
 @keyframes hero-arrive{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:600px){.feature-tabs{gap:6px}.feature-tab{padding:10px 12px;font-size:11px}.feature:hover{transform:none}.art:hover .receipt{transform:rotate(2deg)}}
 @media(prefers-reduced-motion:reduce){.hero-grid>div{animation:none}.reveal{opacity:1;transform:none}.receipt,.chip,.feature,.feature-tab,.visual b,.steps article>b{transition:none}.art:hover .receipt,.art:hover .chip,.feature:hover{transform:none;box-shadow:none}}
+
+
+/* Premium rounded feature cards: layered depth and restrained motion. */
+.feature-grid{gap:24px}
+.feature{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  border:1px solid #ded7ca;
+  border-radius:28px;
+  background:linear-gradient(145deg,#fffdf8 0%,#f5f0e6 100%);
+  box-shadow:0 8px 24px rgba(25,39,42,.055),0 1px 2px rgba(25,39,42,.04);
+  transform:translateY(0);
+  transition:transform .42s cubic-bezier(.2,.75,.25,1),box-shadow .42s,border-color .42s;
+}
+.feature::before{
+  content:"";
+  position:absolute;
+  z-index:2;
+  inset:0;
+  border-radius:inherit;
+  pointer-events:none;
+  background:linear-gradient(125deg,rgba(255,255,255,.62),transparent 34%,transparent 70%,rgba(207,177,125,.12));
+  opacity:.68;
+  transition:opacity .4s;
+}
+.feature::after{
+  content:"";
+  position:absolute;
+  z-index:0;
+  width:190px;
+  height:190px;
+  right:-90px;
+  top:-105px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(87,139,125,.2),rgba(87,139,125,0) 70%);
+  pointer-events:none;
+  transition:transform .6s cubic-bezier(.2,.75,.25,1),opacity .4s;
+}
+.feature>*{position:relative;z-index:1}
+.feature .visual{overflow:hidden}
+.feature .visual::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(135deg,rgba(255,255,255,.22),transparent 48%);
+  opacity:.75;
+}
+.feature:hover,.feature:focus-within{
+  transform:translateY(-8px) scale(1.012);
+  border-color:#b7c9be;
+  box-shadow:0 22px 48px rgba(25,49,44,.13),0 5px 12px rgba(25,49,44,.06);
+}
+.feature:hover::before,.feature:focus-within::before{opacity:1}
+.feature:hover::after,.feature:focus-within::after{transform:translate(-24px,24px) scale(1.35);opacity:1}
+.feature .feature-copy{transition:transform .42s cubic-bezier(.2,.75,.25,1)}
+.feature:hover .feature-copy{transform:translateY(-3px)}
+.feature .visual>*{transition:transform .5s cubic-bezier(.2,.75,.25,1)}
+.feature:hover .visual>*{transform:translateY(-3px)}
+.feature.wide{border-radius:32px}
+.feature.is-filtered-out{display:none}
+@keyframes card-float-in{
+  from{opacity:0;transform:translateY(24px) scale(.985)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+.feature.reveal.is-visible{animation:card-float-in .72s cubic-bezier(.2,.75,.25,1) both}
+@media(max-width:600px){
+  .feature-grid{gap:17px}
+  .feature,.feature.wide{border-radius:25px}
+  .feature:hover,.feature:focus-within{transform:translateY(-3px)}
+  .feature .feature-copy{padding:22px}
+}
+@media(prefers-reduced-motion:reduce){
+  .feature,.feature::before,.feature::after,.feature .feature-copy,.feature .visual>*{transition:none!important}
+  .feature.reveal.is-visible{animation:none}
+  .feature:hover,.feature:focus-within{transform:none;box-shadow:0 8px 24px rgba(25,39,42,.055)}
+}
