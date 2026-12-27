@@ -376,3 +376,16 @@
 - Tools: GitHub repository file inspection/update; official Google Search Central and Bing Webmaster guidance reviewed.
 - Cost: ₹0.
 - Next: verify the exact GitHub Pages URLs load, add/verify the SPLITORA URL-prefix property in Google Search Console and Bing Webmaster Tools, then submit `sitemap.xml`.
+
+
+## 27 December 2026 — Advertising privacy disclosure correction
+
+- [x] Corrected the public privacy policy's outdated statement that the Android app had no third-party advertising SDK.
+- [x] Disclosed Google Mobile Ads SDK 25.6.0 and Google UMP SDK 4.0.0 in the advertising section and processor list.
+- [x] Added a plain-language explanation of potential advertising/device data, consent choices, variability by configuration and the need to verify live personalisation and country-specific consent settings.
+- [x] Updated policy last-updated date to 27 December 2026.
+- [ ] Verify the exact production UMP consent flow, ad personalisation mode, mediation/partner inventory (if any), Google Play Data safety answers and country-specific legal disclosures against the final release build. These cannot be inferred solely from dependency declarations.
+- [ ] Run website HTML/link checks and verify GitHub Pages deployment/live privacy page after commit.
+- Tool choice: existing HTML and GitHub file update; no new tracker, dependency or paid service.
+- Tests: source-level replacement checks only; browser, CI and live deployment checks NOT RUN.
+- Cost: ₹0.
