@@ -16,8 +16,8 @@
 <main id="main">
   <section class="pagehero"><div class="wrap"><p class="eyebrow">— PRIVACY POLICY</p><h1>Privacy policy</h1><p>Clear information about what stays on your phone, what may be synced, and how to exercise your privacy rights.</p></div></section>
   <section class="content"><div class="wrap content-inner">
-    <div class="notice"><b>Pre-release privacy notice — legal operator details still need completion.</b> This notice reflects the SPLITORA Android source and linked Supabase project inspected on 25 December 2026. It must be reviewed against the final production build, live provider settings and launch countries before public release.</div>
-    <p><b>Last updated:</b> 25 December 2026</p>
+    <div class="notice"><b>Pre-release privacy notice — legal operator details still need completion.</b> This notice reflects the SPLITORA Android release configuration and linked Supabase project inspected on 27 December 2026. It must be reviewed against the final production build, live provider settings and launch countries before public release.</div>
+    <p><b>Last updated:</b> 27 December 2026</p>
     <p><b>Privacy contact:</b> <a href="mailto:R.Navyrix@gmail.com">R.Navyrix@gmail.com</a></p>
     <p><b>Operator:</b> SPLITORA is a software product operated by its project owner. The operator's full legal name and postal address must be added before commercial/public launch. You can contact the operator at the email above.</p>
     <div class="legal-nav"><a href="#data">Data we handle</a><a href="#local">On your device</a><a href="#online">Online services</a><a href="#sharing">Sharing</a><a href="#retention">Retention</a><a href="#rights">Your rights</a><a href="#deletion">Deletion</a><a href="#contact">Contact</a></div>
@@ -33,6 +33,8 @@
       <li><b>Optional usage analytics:</b> allowlisted screen and feature-use counts aggregated by UTC day and event code, plus daily aggregate sync counts and timing buckets. The consent preference is stored per account, but the backend does not retain a per-event user history or group/expense payload for these counters.</li>
       <li><b>Purchase information:</b> product identifiers, purchase state, expiry/acknowledgement metadata, order reference and a hash of the Google Play purchase token when you use subscriptions or in-app purchases. SPLITORA does not receive or store your full payment-card number.</li>
       <li><b>Notifications and preferences:</b> in-app notification content, read state and notification-category preferences.</li>
+      <li><b>Advertising and consent data:</b> when ads are requested, Google Mobile Ads and its advertising partners may process device identifiers (including advertising identifiers where available), IP address, app/device information, ad request and delivery diagnostics, and ad interaction information. The exact data processed can depend on device settings, consent choices, ad serving configuration and Google's services.</li>
+      <li><b>Advertising consent:</b> the Google User Messaging Platform (UMP) SDK is included to support consent messaging and privacy choices where required. Consent and privacy choices may be stored by the SDK or its providers.</li>
     </ul>
 
     <h2 id="local">2. Information kept on your device</h2>
@@ -53,12 +55,15 @@
     <p>Reward, wallet and promotion features may process account identifiers, ledger entries, offer/redemption identifiers and eligibility state when those features are active. An invitation being created or accepted is not, by itself, a verified reward event.</p>
 
     <h2>6. Advertising</h2>
-    <p>The inspected Android app module does not currently include a third-party advertising SDK. If advertising is added before public launch, this policy and the Google Play Data safety disclosures must be updated to identify the ad provider, device/advertising data, consent controls and whether personalised advertising is used. Ads must not be activated with production identifiers until those disclosures and consent requirements are implemented.</p>
+    <p>The SPLITORA Android release is configured to use the Google Mobile Ads SDK (version 25.6.0) to request and display banner, interstitial and rewarded advertisements. The Google User Messaging Platform (UMP) SDK (version 4.0.0) is included to support consent information and privacy messaging where required. Availability of ads is not guaranteed; Google may limit or withhold ad serving while an app or account is under review or when no suitable ad is available.</p>
+    <p>When an ad request is made, Google and, where applicable, advertising partners may process device or advertising identifiers, IP address, device/app information, approximate location inferred from network information, ad request/response diagnostics, fraud-prevention signals and ad interaction data. The precise data and purposes depend on Google's current services, your device settings, applicable law, consent choices and the ad configuration. Google may use information to provide, measure, limit, protect or personalise ads as permitted by the applicable settings and consent. We do not claim that all ads are personalised or non-personalised; the actual mode must be checked in the live configuration.</p>
+    <p>Where required, the app should obtain and respect the applicable consent or privacy choices before requesting ads. You can also use Android device settings to reset or limit the advertising identifier where those controls are available. For details about Google's processing and controls, review <a href="https://policies.google.com/privacy">Google's Privacy Policy</a> and <a href="https://support.google.com/ads/answer/2662922">Google advertising controls</a>.</p>
+    <p>Before a wider release, the operator must verify the live UMP messages, ad personalisation settings, consent behaviour by launch country, Google Play Data safety answers and any applicable app-store advertising declarations against the exact production build. This policy does not replace those checks.</p>
 
     <h2 id="sharing">7. Who processes information</h2>
     <ul>
       <li><b>Supabase:</b> authentication and the optional online database/sync backend. The current SPLITORA project region is EU West.</li>
-      <li><b>Google:</b> Google OAuth sign-in and Google Play purchase processing when you use those features.</li>
+      <li><b>Google:</b> Google OAuth sign-in, Google Play purchase processing, Google Mobile Ads and the UMP consent platform when you use the related features.</li>
       <li><b>GitHub Pages:</b> hosting for this public website. GitHub may process standard request/security information under its own privacy terms.</li>
     </ul>
     <p>We do not sell personal information. Group members may see the shared records you intentionally add to a group once multi-user sharing is released. We may disclose information where required by law or to protect the service and users. A final processor/subprocessor list and transfer safeguards must be checked against the production contracts and settings before launch.</p>
