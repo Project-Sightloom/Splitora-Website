@@ -389,3 +389,7 @@
 - Tool choice: existing HTML and GitHub file update; no new tracker, dependency or paid service.
 - Tests: source-level replacement checks only; browser, CI and live deployment checks NOT RUN.
 - Cost: ₹0.
+
+## 2026-12-30 · Android 2.1.1 (12)
+- [x] Added release label and update date to privacy and terms. Retained original inspection dates and legal content.
+- [ ] Feature branch only. Public site deployment not requested.
